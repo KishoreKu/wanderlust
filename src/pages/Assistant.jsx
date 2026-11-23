@@ -64,7 +64,7 @@ export function Assistant() {
     const controller = new AbortController(); request.current = controller;
     const timeout = setTimeout(() => controller.abort(), 60000);
     try {
-      const base = import.meta.env.VITE_API_BASE_URL || (import.meta.env.DEV ? '/api-proxy' : 'https://gubbu-api.proudwater-f3417084.eastus2.azurecontainerapps.io');
+      const base = import.meta.env.VITE_API_BASE_URL || (import.meta.env.DEV ? '/api-proxy' : 'https://api.gubbu.io');
       const response = await fetch(`${base}/assistant`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: controller.signal, body: JSON.stringify({ mode, messages: next.map(m => ({ role: m.role, content: m.content + (m.attachment ? `\n\nAttached document (${m.attachment.name}):\n${m.attachment.content}` : '') })) }) });
       const data = await response.json().catch(() => ({}));
       if (!response.ok || !data.answer) throw new Error(data.error || 'The assistant is unavailable. Check the API configuration and try again.');

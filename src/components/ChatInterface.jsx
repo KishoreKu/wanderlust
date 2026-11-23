@@ -159,7 +159,8 @@ export function ChatInterface({ initialQuery = '', autoListen = false, onClose, 
     setIsLoading(true);
 
     try {
-      const apiUrl = import.meta.env.DEV ? '/api-proxy/chat' : 'https://gubbu-api.proudwater-f3417084.eastus2.azurecontainerapps.io/chat';
+      const apiBase = import.meta.env.VITE_API_BASE_URL || (import.meta.env.DEV ? '/api-proxy' : 'https://api.gubbu.io');
+      const apiUrl = `${apiBase}/chat`;
       const response = await fetch(apiUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
