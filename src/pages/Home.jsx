@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Search, ArrowRight, Compass, Lightbulb, CheckCircle, Heart, Shield, Sparkles, MessageCircle, Mic, X, Sun, Moon } from 'lucide-react';
 import { Button } from '../components/Button';
 import { Snowfall } from '../components/Snowfall';
-import { ChatInterface } from '../components/ChatInterface';
+import { Assistant } from './Assistant';
 import { getAllBlogPosts } from '../utils/blogLoader';
 
 export function Home() {
@@ -858,10 +858,12 @@ export function Home() {
         </div>
       </section>
 
-      {/* Full Chat Modal */}
+      {/* Unified Assistant Modal (Travel mode) */}
       {isChatOpen && (
-        <ChatInterface
+        <Assistant
+          modal
           initialQuery={initialChatQuery}
+          initialMode="Travel"
           autoListen={false}
           onClose={() => {
             setIsChatOpen(false);
