@@ -38,6 +38,18 @@ CJ_ACTIVITIES_BASE = os.getenv("CJ_ACTIVITIES_BASE", "")
 
 AMAZON_ASSOCIATE_TAG_DEFAULT = os.getenv("AMAZON_ASSOCIATE_TAG", "")
 AMAZON_MARKET_DEFAULT = os.getenv("AMAZON_MARKET_DEFAULT", "US").upper()
+AMAZON_MARKETS = {
+    "US": {"host": "www.amazon.com", "tag": os.getenv("AMAZON_ASSOCIATE_TAG_US") or AMAZON_ASSOCIATE_TAG_DEFAULT},
+    "UK": {"host": "www.amazon.co.uk", "tag": os.getenv("AMAZON_ASSOCIATE_TAG_UK") or AMAZON_ASSOCIATE_TAG_DEFAULT},
+    "CA": {"host": "www.amazon.ca", "tag": os.getenv("AMAZON_ASSOCIATE_TAG_CA") or AMAZON_ASSOCIATE_TAG_DEFAULT},
+    "IN": {"host": "www.amazon.in", "tag": os.getenv("AMAZON_ASSOCIATE_TAG_IN") or AMAZON_ASSOCIATE_TAG_DEFAULT},
+    "AU": {"host": "www.amazon.com.au", "tag": os.getenv("AMAZON_ASSOCIATE_TAG_AU") or AMAZON_ASSOCIATE_TAG_DEFAULT},
+    "DE": {"host": "www.amazon.de", "tag": os.getenv("AMAZON_ASSOCIATE_TAG_DE") or AMAZON_ASSOCIATE_TAG_DEFAULT},
+    "FR": {"host": "www.amazon.fr", "tag": os.getenv("AMAZON_ASSOCIATE_TAG_FR") or AMAZON_ASSOCIATE_TAG_DEFAULT},
+    "IT": {"host": "www.amazon.it", "tag": os.getenv("AMAZON_ASSOCIATE_TAG_IT") or AMAZON_ASSOCIATE_TAG_DEFAULT},
+    "ES": {"host": "www.amazon.es", "tag": os.getenv("AMAZON_ASSOCIATE_TAG_ES") or AMAZON_ASSOCIATE_TAG_DEFAULT},
+    "JP": {"host": "www.amazon.co.jp", "tag": os.getenv("AMAZON_ASSOCIATE_TAG_JP") or AMAZON_ASSOCIATE_TAG_DEFAULT},
+}
 
 RAKUTEN_AFFILIATE_ID = os.getenv("RAKUTEN_AFFILIATE_ID", "")
 RAKUTEN_MERCHANT_ID = os.getenv("RAKUTEN_MERCHANT_ID", "")
@@ -462,6 +474,37 @@ def build_affiliate_url(type_: str, affiliate: str, params: Dict) -> Optional[st
     
     new_query = urlencode(query_params, doseq=True)
     return urlunparse((parsed.scheme, parsed.netloc, parsed.path, parsed.params, new_query, parsed.fragment))
+
+def get_amazon_market(market_code: str = "") -> Dict[str, str]:
+    code = (market_code or "").strip().upper()
+    if code in AMAZON_MARKETS:
+        return {"code": code, **AMAZON_MARKETS[code]}
+    default_code = AMAZON_MARKET_DEFAULT if AMAZON_MARKET_DEFAULT in AMAZON_MARKETS else "US"
+    return {"code": default_code, **AMAZON_MARKETS[default_code]}
+
+def build_amazon_url(
+    asin: str = "",
+    query: str = "",
+    category: str = "",
+    market: Optional[Dict[str, str]] = None,
+) -> Optional[str]:
+    selected = market or get_amazon_market()
+    tag = selected.get("tag", "")
+    if not tag:
+        return None
+
+    host = selected["host"]
+    clean_asin = (asin or "").strip()
+    clean_query = (query or "").strip()
+    clean_category = (category or "").strip()
+    if clean_asin:
+        return f"https://{host}/dp/{quote(clean_asin, safe='')}?{urlencode({'tag': tag})}"
+    if clean_query:
+        params = {"k": clean_query, "tag": tag}
+        if clean_category:
+            params["i"] = clean_category
+        return f"https://{host}/s?{urlencode(params)}"
+    return f"https://{host}/?{urlencode({'tag': tag})}"
 
 # Routes
 @app.get("/")
@@ -967,6 +1010,51 @@ async def go_activities(
         "meta": {"path": str(request.url)}
     })
     
+    return RedirectResponse(url=target, status_code=302)
+
+@app.get("/go/amazon")
+async def go_amazon(
+    request: Request,
+    asin: Optional[str] = None,
+    query: Optional[str] = None,
+    category: Optional[str] = None,
+    market: Optional[str] = None,
+    country: Optional[str] = None,
+    src: Optional[str] = None,
+    source: Optional[str] = None,
+):
+    """Redirect to an Amazon Associates search or product page."""
+    selected_market = get_amazon_market(market or country or "")
+    target = build_amazon_url(
+        asin=asin or "",
+        query=query or "",
+        category=category or "",
+        market=selected_market,
+    )
+    if not target:
+        raise HTTPException(
+            status_code=503,
+            detail=f"AMAZON_ASSOCIATE_TAG missing for market {selected_market['code']}",
+        )
+
+    click_source = src or source or "unknown"
+    await log_click({
+        "user_agent": request.headers.get("user-agent", ""),
+        "ip": get_client_ip(request),
+        "source": click_source,
+        "channel": "web",
+        "type": "amazon",
+        "affiliate": "amazon",
+        "to_query": asin or query or None,
+        "meta": {
+            "path": str(request.url),
+            "asin": asin or None,
+            "query": query or None,
+            "category": category or None,
+            "marketplace": selected_market["host"],
+            "market": selected_market["code"],
+        },
+    })
     return RedirectResponse(url=target, status_code=302)
 
 # Barometer — our own Jersey Shore nightlife app (cross-promotion, not an affiliate).
