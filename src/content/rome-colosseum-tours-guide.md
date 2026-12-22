@@ -384,6 +384,14 @@ Most tours include:
 - ❌ Weapons/sharp objects
 - ❌ Drones (prohibited)
 
+<aside class="packing-picks">
+  <h3>Packing for a self-guided Colosseum visit</h3>
+  <p class="packing-disclosure">As an Amazon Associate, Gubbu earns from qualifying purchases.</p>
+  <p>If your phone doubles as your ticket and audio guide, a pocket charger can carry you through the Forum and Palatine Hill. Check that the cable fits your phone. <a href="https://api.gubbu.io/go/amazon?asin=B0C9CJKCH3&amp;market=US&amp;source=rome-colosseum-tours-guide" target="_blank" rel="sponsored nofollow noopener">Anker Nano 10,000 mAh power bank on Amazon</a> (paid link)</p>
+  <p>Using paper tickets? Keep them with your identification in a zippered wallet so you can show both at the entrance without digging through your bag. <a href="https://api.gubbu.io/go/amazon?asin=B01C7UO2N6&amp;market=US&amp;source=rome-colosseum-tours-guide" target="_blank" rel="sponsored nofollow noopener">Amazon Basics RFID-blocking passport wallet on Amazon</a> (paid link)</p>
+  <a href="/travel-essentials">Open the full packing checklist</a>
+</aside>
+
 ## 🍕 Food & Dining Tips
 
 ### Near the Colosseum:

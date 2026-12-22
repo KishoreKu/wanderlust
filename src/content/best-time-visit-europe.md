@@ -50,6 +50,14 @@ Longest days, warmest weather (though still bring a jacket!), parks in bloom, ou
 
 **Good Alternative:** December for Christmas markets and festive atmosphere.
 
+<aside class="packing-picks">
+  <h3>Packing for London and the continent</h3>
+  <p class="packing-disclosure">As an Amazon Associate, Gubbu earns from qualifying purchases.</p>
+  <p>If your route includes London and Paris, check the plug types for both stops. Match each charger’s voltage rating separately because an adapter only changes the plug connection. <a href="https://api.gubbu.io/go/amazon?asin=B078S3M2NX&amp;market=US&amp;source=best-time-visit-europe" target="_blank" rel="sponsored nofollow noopener">EPICKA universal travel adapter on Amazon</a> (paid link)</p>
+  <p>For a summer trip with long daylight hours, a sleep mask is useful when your room has thin curtains. The contoured shape leaves space around your eyes. <a href="https://api.gubbu.io/go/amazon?asin=B07KC5DWCC&amp;market=US&amp;source=best-time-visit-europe" target="_blank" rel="sponsored nofollow noopener">MZOO contoured sleep mask on Amazon</a> (paid link)</p>
+  <a href="/travel-essentials">Open the full packing checklist</a>
+</aside>
+
 ## 📊 Europe Travel Season Breakdown
 
 ### 🌸 Spring (March-May)

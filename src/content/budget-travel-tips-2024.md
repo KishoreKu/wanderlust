@@ -23,6 +23,14 @@ Flights are often the biggest expense, but there are many ways to save:
 - **Consider nearby airports** - sometimes flying into a smaller airport saves hundreds
 - **Be flexible with dates** - shifting by a day or two can save 40%+
 
+<aside class="packing-picks">
+  <h3>Check your bag before you pay for extras</h3>
+  <p class="packing-disclosure">As an Amazon Associate, Gubbu earns from qualifying purchases.</p>
+  <p>Compare the weight of your packed bag with the allowance on your ticket. A small scale comes in handy on the return trip if you’ve bought souvenirs. <a href="https://api.gubbu.io/go/amazon?asin=B00NW62PCA&amp;market=US&amp;source=budget-travel-tips-2024" target="_blank" rel="sponsored nofollow noopener">Etekcity digital luggage scale on Amazon</a> (paid link)</p>
+  <p>Trying to travel with one carry-on? Pack clothes by type so you can spot duplicates and leave them at home. Cubes help organize a bag without changing the weight limit. <a href="https://api.gubbu.io/go/amazon?asin=B014VBGMX2&amp;market=US&amp;source=budget-travel-tips-2024" target="_blank" rel="sponsored nofollow noopener">Amazon Essentials small packing cubes, 4-piece set on Amazon</a> (paid link)</p>
+  <a href="/travel-essentials">Open the full packing checklist</a>
+</aside>
+
 ## 🏨 2. Save Big on Accommodation
 
 Accommodation is your second-biggest expense, but you have many budget-friendly options:

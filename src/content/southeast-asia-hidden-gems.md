@@ -145,6 +145,14 @@ Southeast Asia is incredibly well-connected with budget airlines.
 - **Power adapter:** Different countries use different plugs
 - **Waterproof phone case:** For beach and water activities
 
+<aside class="packing-picks">
+  <h3>Packing between island stops</h3>
+  <p class="packing-disclosure">As an Amazon Associate, Gubbu earns from qualifying purchases.</p>
+  <p>If your swimsuit is still damp when the ferry leaves, zip it into a wet bag and hang it up as soon as you reach your next room. <a href="https://api.gubbu.io/go/amazon?asin=B096L4KVF9&amp;market=US&amp;source=southeast-asia-hidden-gems" target="_blank" rel="sponsored nofollow noopener">Bumkins reusable zippered wet bag on Amazon</a> (paid link)</p>
+  <p>Keep a dry change of clothes and a light layer for temple visits in their own cube at the top of your backpack. <a href="https://api.gubbu.io/go/amazon?asin=B014VBGMX2&amp;market=US&amp;source=southeast-asia-hidden-gems" target="_blank" rel="sponsored nofollow noopener">Amazon Essentials small packing cubes, 4-piece set on Amazon</a> (paid link)</p>
+  <a href="/travel-essentials">Open the full packing checklist</a>
+</aside>
+
 ## 🍜 Food You Must Try
 
 - **Vietnam:** Pho, Banh Mi, Bun Cha

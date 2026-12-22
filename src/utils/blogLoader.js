@@ -105,7 +105,7 @@ function markdownToHtml(markdown) {
 
     // Lists
     html = html.replace(/^\- (.*$)/gim, '<li>$1</li>');
-    html = html.replace(/(<li>.*<\/li>)/s, '<ul class="list-disc pl-6 mb-6 space-y-2">$1</ul>');
+    html = html.replace(/^<li>.*<\/li>(?:\n<li>.*<\/li>)*/gm, '<ul class="list-disc pl-6 mb-6 space-y-2">$1</ul>');
 
     // Paragraphs
     const lines = html.split('\n');

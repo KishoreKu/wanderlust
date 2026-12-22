@@ -31,3 +31,22 @@
     }
   }
 }
+.packing-picks {
+  @apply my-8 rounded-xl border border-sky-100 bg-sky-50 p-5 sm:p-6 text-base leading-7 text-slate-800;
+}
+
+.packing-picks h3 {
+  @apply mb-2 text-xl font-bold text-slate-900;
+}
+
+.packing-picks p {
+  @apply mb-4;
+}
+
+.packing-picks .packing-disclosure {
+  @apply text-sm text-slate-600;
+}
+
+.packing-picks a {
+  @apply font-semibold text-blue-800 underline underline-offset-2 hover:text-blue-600;
+}

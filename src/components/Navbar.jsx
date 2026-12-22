@@ -9,6 +9,7 @@ export function Navbar() {
     { name: 'Home', path: '/' },
     { name: 'Blog', path: '/blog' },
     { name: 'Destinations', path: '/destinations' },
+    { name: 'Travel essentials', path: '/travel-essentials' },
     { name: 'Hotels', path: '/hotels' },
     { name: 'Flights', path: '/flights' },
     { name: 'About', path: '/about' },
@@ -24,7 +25,7 @@ export function Navbar() {
             <span className="text-6xl tracking-tighter bg-gradient-to-r from-indigo-600 to-blue-500 bg-clip-text text-transparent" style={{ fontFamily: 'Genos, sans-serif', fontWeight: 250 }}>GUBBU</span>
           </Link>
 
-          <div className="hidden md:flex items-center space-x-8">
+          <div className="hidden lg:flex items-center space-x-5 xl:space-x-8">
             {navLinks.map((link) => (
               <Link
                 key={link.path}
@@ -39,7 +40,7 @@ export function Navbar() {
           <div className="flex items-center gap-3">
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="md:hidden text-gray-700 hover:text-primary-600"
+              className="lg:hidden text-gray-700 hover:text-primary-600"
               aria-label="Toggle menu"
             >
               {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
@@ -49,7 +50,7 @@ export function Navbar() {
       </div>
 
       {isOpen && (
-        <div className="md:hidden bg-white border-t">
+        <div className="lg:hidden bg-white border-t">
           <div className="px-2 pt-2 pb-3 space-y-1">
             {navLinks.map((link) => (
               <Link

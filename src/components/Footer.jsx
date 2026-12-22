@@ -12,7 +12,7 @@ export function Footer() {
             <ul className="space-y-2">
               <li><Link to="/about" className="hover:text-primary-400 transition-colors">About</Link></li>
               <li><Link to="/about" className="hover:text-primary-400 transition-colors">How Gubbu Works</Link></li>
-              <li><Link to="/blog" className="hover:text-primary-400 transition-colors">Guides</Link></li>
+              <li><Link to="/travel-essentials" className="hover:text-primary-400 transition-colors">Travel essentials</Link></li>
               <li><Link to="/blog" className="hover:text-primary-400 transition-colors">Blog</Link></li>
               <li><Link to="/media" className="hover:text-primary-400 transition-colors">Media Kit</Link></li>
             </ul>

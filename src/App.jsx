@@ -10,6 +10,7 @@ import { ScrollToTop } from './components/ScrollToTop';
 import { BackToTopButton } from './components/BackToTopButton';
 import { Assistant } from './pages/Assistant';
 import { Home } from './pages/Home';
+const TravelEssentials = lazy(() => import('./pages/TravelEssentials'));
 const Blog = lazy(() => import('./pages/Blog').then((module) => ({ default: module.Blog })));
 const BlogPost = lazy(() => import('./pages/BlogPost').then((module) => ({ default: module.BlogPost })));
 const Destinations = lazy(() => import('./pages/Destinations').then((module) => ({ default: module.Destinations })));
@@ -62,6 +63,7 @@ function App() {
                 <Route path="/" element={<Assistant />} />
                 <Route path="/app" element={<Assistant />} />
                 <Route path="/travel" element={<Home />} />
+                <Route path="/travel-essentials" element={<TravelEssentials />} />
                 <Route path="/blog" element={<Blog />} />
                 <Route path="/blog/:id" element={<BlogPost />} />
                 <Route path="/destinations" element={<Destinations />} />

@@ -393,6 +393,14 @@ Most tours offer free cancellation up to 24 hours before. Always verify before b
 - ❌ High heels
 - ❌ Large bags or valuables
 
+<aside class="packing-picks">
+  <h3>From the dunes back to your hotel</h3>
+  <p class="packing-disclosure">As an Amazon Associate, Gubbu earns from qualifying purchases.</p>
+  <p>After sandboarding, shake out your clothes and put them in a separate bag before packing them alongside clean outfits. <a href="https://api.gubbu.io/go/amazon?asin=B0C9MP1X51&amp;market=US&amp;source=dubai-desert-safari-guide" target="_blank" rel="sponsored nofollow noopener">Isink travel laundry bags, 2-pack on Amazon</a> (paid link)</p>
+  <p>Keep sunscreen and wipes together in a clear pouch so you can find them at a stop without emptying your backpack in the sand. <a href="https://api.gubbu.io/go/amazon?asin=B09DL6GN7J&amp;market=US&amp;source=dubai-desert-safari-guide" target="_blank" rel="sponsored nofollow noopener">Ogato clear toiletry bags, 3-pack on Amazon</a> (paid link)</p>
+  <a href="/travel-essentials">Open the full packing checklist</a>
+</aside>
+
 ## 🚗 Hotel Pickup Information
 
 ### Pickup Areas Included:
