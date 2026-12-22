@@ -80,6 +80,14 @@ Book verified, reviewed properties. Read recent reviews from solo travelers.
 - Keep emergency contacts saved offline
 - Have local emergency numbers programmed
 
+<aside class="packing-picks">
+  <h3>Keep your phone and bag accounted for</h3>
+  <p class="packing-disclosure">As an Amazon Associate, Gubbu earns from qualifying purchases.</p>
+  <p>If you rely on your phone for maps and check-ins, keep a charger in your day bag where you can reach it. This one has a built-in USB-C cable. <a href="https://api.gubbu.io/go/amazon?asin=B0C9CJKCH3&amp;market=US&amp;source=solo-travel-safety-guide" target="_blank" rel="sponsored nofollow noopener">Anker Nano 10,000 mAh power bank on Amazon</a> (paid link)</p>
+  <p>Checking a suitcase? If you use Apple’s Find My app, pair a tracker before departure and tuck it inside a zipped pocket. <a href="https://api.gubbu.io/go/amazon?asin=B0GJTFXNRX&amp;market=US&amp;source=solo-travel-safety-guide" target="_blank" rel="sponsored nofollow noopener">Apple AirTag, 2nd generation on Amazon</a> (paid link)</p>
+  <a href="/travel-essentials">Open the full packing checklist</a>
+</aside>
+
 ## 🍷 Social Situations & Nightlife
 
 ### Nightlife Safety

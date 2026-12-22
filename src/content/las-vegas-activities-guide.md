@@ -571,6 +571,14 @@ Most tours include:
 - ATMs charge high fees on Strip
 - Tipping expected (15-20%)
 
+<aside class="packing-picks">
+  <h3>From a canyon pickup to an evening show</h3>
+  <p class="packing-disclosure">As an Amazon Associate, Gubbu earns from qualifying purchases.</p>
+  <p>On a long excursion, keep a portable charger handy for photos so you still have battery left to pull up your evening tickets. <a href="https://api.gubbu.io/go/amazon?asin=B0C9CJKCH3&amp;market=US&amp;source=las-vegas-activities-guide" target="_blank" rel="sponsored nofollow noopener">Anker Nano 10,000 mAh power bank on Amazon</a> (paid link)</p>
+  <p>If you’re catching an early Grand Canyon shuttle after a late night on the Strip, a sleep mask can block light around the hotel curtains. <a href="https://api.gubbu.io/go/amazon?asin=B07KC5DWCC&amp;market=US&amp;source=las-vegas-activities-guide" target="_blank" rel="sponsored nofollow noopener">MZOO contoured sleep mask on Amazon</a> (paid link)</p>
+  <a href="/travel-essentials">Open the full packing checklist</a>
+</aside>
+
 ## 🌟 Why Book Through Viator?
 
 ✅ **50,000+ Verified Reviews** - Real feedback from real travelers  
