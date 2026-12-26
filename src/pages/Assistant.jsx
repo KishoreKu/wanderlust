@@ -72,7 +72,8 @@ const ACTION_ICONS = {
 };
 
 const MAX_IMAGE_BYTES = 4 * 1024 * 1024;
-const photosUrl = import.meta.env.VITE_PHOTOS_URL || '/photos.html';
+const photosUrl = import.meta.env.VITE_PHOTOS_URL ||
+  (import.meta.env.VITE_MAIN_ORIGIN === 'https://gubbu.westleylabs.com' ? '' : '/photos.html');
 const vision = import.meta.env.VITE_ENABLE_VISION === 'true';
 const ALLOWED_IMAGE_TYPES = new Set(['image/png', 'image/jpeg', 'image/webp']);
 
@@ -447,6 +448,7 @@ export function Assistant({ auth, initialQuery = '', initialMode = '', autoListe
     stopSpeaking();
     const photoRequest = /^(?:please )?(?:show|find|search|open)(?: me| for)? my (?:photos|pictures|images)\b(?: (?:of|from|in|for))?\s*(.*)$/i.exec(trimmed);
     if (photoRequest && !image && !file) {
+      if (!photosUrl) return setError('Photos is not available yet.');
       window.location.assign(photosUrl + '#' + encodeURIComponent(photoRequest[1].slice(0, 300)));
       return;
     }
@@ -630,7 +632,7 @@ export function Assistant({ auth, initialQuery = '', initialMode = '', autoListe
         </Link>
         <button className="new-chat" onClick={newChat} disabled={busy}><Plus size={18} /> New conversation</button>
         <nav aria-label="Workspace" className="flex-wrap">
-          <button onClick={() => window.location.assign(photosUrl)}><ImageIcon size={18} />Photos</button>
+          {photosUrl && <button onClick={() => window.location.assign(photosUrl)}><ImageIcon size={18} />Photos</button>}
           {[['Assistant', Sparkles], ['Library', FileText], ['Connections', Link2]].map(([label, Icon]) => (
             <button key={label} className={view === label ? 'selected' : ''} onClick={() => setView(label)}>
               {createElement(Icon, { size: 18 })}{label}{label === 'Connections' && <span className="nav-count">4</span>}
