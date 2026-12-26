@@ -17,8 +17,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: 22
           cache: npm
@@ -40,7 +40,6 @@ jobs:
           azure_static_web_apps_api_token: ${{ secrets.AZURE_TRAVEL_DEPLOYMENT_TOKEN }}
           action: upload
           app_location: travel-release
-          production_branch: main
           skip_app_build: true
           output_location: ''
       - name: Verify production serves this release
