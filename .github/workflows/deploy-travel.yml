@@ -1,13 +1,21 @@
 name: Deploy Westley Labs Travel
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
+
+concurrency:
+  group: westley-labs-travel-production
+  cancel-in-progress: false
 
 permissions:
   contents: read
 
 jobs:
   travel:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -15,15 +23,34 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci --ignore-scripts
+      - run: npm run test:run
       - run: npm run build:travel
         env:
           VITE_APP_INSIGHTS_CONNECTION_STRING: ${{ vars.VITE_APP_INSIGHTS_CONNECTION_STRING }}
           VITE_API_BASE_URL: https://gubbu-api.westleylabs.com
           VITE_MAIN_ORIGIN: https://gubbu.westleylabs.com
+      - name: Prepare public Travel files
+        run: |
+          mkdir travel-release
+          rsync -r --exclude=/api --exclude=/.htaccess --exclude=/post-to-social.html dist-travel/ travel-release/
+          test -s travel-release/index.html
+          test -s travel-release/staticwebapp.config.json
       - uses: Azure/static-web-apps-deploy@v1
         with:
           azure_static_web_apps_api_token: ${{ secrets.AZURE_TRAVEL_DEPLOYMENT_TOKEN }}
           action: upload
-          app_location: dist-travel
+          app_location: travel-release
+          production_branch: main
           skip_app_build: true
           output_location: ''
+      - name: Verify production serves this release
+        run: |
+          for route in / /blog /travel-essentials; do
+            for attempt in {1..12}; do
+              if curl -fsS --max-time 15 "https://travel.westleylabs.com$route?release=$GITHUB_SHA" -o "$RUNNER_TEMP/page" && cmp -s travel-release/index.html "$RUNNER_TEMP/page"; then
+                break
+              fi
+              if [ "$attempt" = 12 ]; then echo "::error::Release mismatch on $route"; exit 1; fi
+              sleep 5
+            done
+          done
