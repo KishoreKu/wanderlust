@@ -32,3 +32,4 @@
 ## Configuration & Content Tips
 - Affiliate settings live in `src/config/affiliate.js`; keep tokens out of source control and prefer environment variables when expanding configuration.
 - Add or update blog content in `src/content/` (markdown files) and corresponding page data in `src/pages/Blog.jsx` when needed.
+

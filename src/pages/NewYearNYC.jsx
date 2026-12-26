@@ -1,12 +1,14 @@
 import { useEffect } from 'react';
+import { appendPartnerScript } from '../utils/partnerScripts';
 
 export function NewYearNYC() {
     useEffect(() => {
-        // Set page title and meta tags
+        const previousTitle = document.title;
         document.title = "New Year's Eve 2026 in New York City - Events & Activities | Gubbu";
 
-        // Update or create meta description
         let metaDescription = document.querySelector('meta[name="description"]');
+        const createdDescription = !metaDescription;
+        const previousDescription = metaDescription?.content;
         if (!metaDescription) {
             metaDescription = document.createElement('meta');
             metaDescription.name = 'description';
@@ -14,17 +16,14 @@ export function NewYearNYC() {
         }
         metaDescription.content = "Celebrate New Year's Eve 2026 in NYC! Discover the best events, parties, fireworks, and activities to ring in the new year in the city that never sleeps.";
 
-        // Load GetYourGuide widget script
-        const script = document.createElement('script');
-        script.src = 'https://widget.getyourguide.com/dist/pa.umd.production.min.js';
-        script.async = true;
-        script.setAttribute('data-gyg-partner-id', 'NEGURHX');
-        document.body.appendChild(script);
-
+        const cleanupScript = appendPartnerScript(document.head,
+            'https://widget.getyourguide.com/dist/pa.umd.production.min.js', { gygPartnerId: 'NEGURHX' },
+            () => window.GetYourGuide?.Widget?.init());
         return () => {
-            if (document.body.contains(script)) {
-                document.body.removeChild(script);
-            }
+            cleanupScript();
+            document.title = previousTitle;
+            if (createdDescription) metaDescription.remove();
+            else metaDescription.content = previousDescription;
         };
     }, []);
 

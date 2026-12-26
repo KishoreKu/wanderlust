@@ -1,14 +1,14 @@
 import { Suspense, lazy } from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { ThemeProvider } from './contexts/ThemeContext';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
-import { GoogleAnalytics } from './components/GoogleAnalytics';
+import { TravelAnalytics } from './components/TravelAnalytics';
 import { NewsletterPopup } from './components/NewsletterPopup';
 import { CanonicalTag } from './components/CanonicalTag';
 import { ScrollToTop } from './components/ScrollToTop';
 import { BackToTopButton } from './components/BackToTopButton';
-import { Assistant } from './pages/Assistant';
+import { assistantHome, travelBuild, travelHome } from './services';
 import { Home } from './pages/Home';
 const TravelEssentials = lazy(() => import('./pages/TravelEssentials'));
 const Blog = lazy(() => import('./pages/Blog').then((module) => ({ default: module.Blog })));
@@ -43,25 +43,22 @@ function PageFallback() {
   );
 }
 
-function SiteChrome({ children }) {
-  const { pathname } = useLocation();
-  return pathname === '/' || pathname === '/app' ? null : children;
-}
+document.title = 'Westley Labs Travel | Destinations, flights and hotels';
 
 function App() {
   return (
     <ThemeProvider>
       <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <ScrollToTop />
-        <GoogleAnalytics />
+        <TravelAnalytics />
         <CanonicalTag />
         <div className="flex flex-col min-h-screen">
-          <SiteChrome><Navbar /></SiteChrome>
+          <Navbar />
           <main className="flex-grow">
             <Suspense fallback={<PageFallback />}>
               <Routes>
-                <Route path="/" element={<Assistant />} />
-                <Route path="/app" element={<Assistant />} />
+                {travelBuild && <Route path="/" element={<Home />} />}
+                <Route path="/index.html" element={<Home />} />
                 <Route path="/travel" element={<Home />} />
                 <Route path="/travel-essentials" element={<TravelEssentials />} />
                 <Route path="/blog" element={<Blog />} />
@@ -87,12 +84,16 @@ function App() {
                 <Route path="/privacy-policy" element={<PrivacyPolicy />} />
                 <Route path="/terms-of-service" element={<TermsOfService />} />
                 <Route path="/affiliate-disclosure" element={<AffiliateDisclosure />} />
+                <Route path="*" element={<div className="pt-32 text-center">
+                  <h1 className="text-2xl">Page unavailable</h1>
+                  <a className="underline" href={travelHome}>Westley Labs Travel</a> · <a className="underline" href={assistantHome}>Gubbu AI</a>
+                </div>} />
               </Routes>
             </Suspense>
           </main>
-          <SiteChrome><Footer />
+          <Footer />
           <BackToTopButton />
-          <NewsletterPopup /></SiteChrome>
+          <NewsletterPopup />
         </div>
       </Router>
     </ThemeProvider>

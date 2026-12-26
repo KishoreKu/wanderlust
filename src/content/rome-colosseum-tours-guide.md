@@ -1,7 +1,7 @@
 ---
 id: rome-colosseum-tours-guide
 title: "🏛️ Best Rome Colosseum Tours: Complete Guide with Prices & Skip-the-Line Access"
-author: "Gubbu Team"
+author: "Westley Labs Team"
 date: "2026-01-04"
 category: "Destinations"
 readTime: "10 min read"
@@ -61,7 +61,7 @@ Nearly identical to #1 but with smaller groups for a more intimate experience. P
 <div class="bg-gradient-to-r from-primary-50 to-primary-100 rounded-xl p-8 mb-8">
   <h3 class="text-2xl font-bold mb-4">🎯 Ready to Book Your Rome Adventure?</h3>
   <p class="text-gray-700 mb-6">From $20 budget options to $92 premium experiences. All tours include skip-the-line access and verified reviews from 160,000+ travelers.</p>
-  <a href="https://gubbu-api.proudwater-f3417084.eastus2.azurecontainerapps.io/go/activities" target="_blank" rel="nofollow noopener" class="inline-block bg-primary-600 text-white px-6 py-3 rounded-lg hover:bg-primary-700 transition-colors">
+  <a href="https://gubbu-api.westleylabs.com/go/activities" target="_blank" rel="nofollow noopener" class="inline-block bg-primary-600 text-white px-6 py-3 rounded-lg hover:bg-primary-700 transition-colors">
     👉 Browse All Rome Colosseum Tours
   </a>
 </div>
@@ -161,7 +161,7 @@ This combines the exclusivity of underground access with a thorough exploration 
 <div class="bg-primary-50 rounded-lg p-6 mb-8">
   <h3 class="text-xl font-bold mb-3">🎯 Compare All Colosseum Tours</h3>
   <p class="mb-4">From budget-friendly $20 audio tours to exclusive $92 underground experiences!</p>
-  <a href="https://gubbu-api.proudwater-f3417084.eastus2.azurecontainerapps.io/go/activities" target="_blank" rel="nofollow noopener" class="inline-block bg-primary-600 text-white px-6 py-3 rounded-lg hover:bg-primary-700 transition-colors">
+  <a href="https://gubbu-api.westleylabs.com/go/activities" target="_blank" rel="nofollow noopener" class="inline-block bg-primary-600 text-white px-6 py-3 rounded-lg hover:bg-primary-700 transition-colors">
     👉 View All Rome Tours
   </a>
 </div>
@@ -387,8 +387,8 @@ Most tours include:
 <aside class="packing-picks">
   <h3>Packing for a self-guided Colosseum visit</h3>
   <p class="packing-disclosure">As an Amazon Associate, Gubbu earns from qualifying purchases.</p>
-  <p>If your phone doubles as your ticket and audio guide, a pocket charger can carry you through the Forum and Palatine Hill. Check that the cable fits your phone. <a href="https://api.gubbu.io/go/amazon?asin=B0C9CJKCH3&amp;market=US&amp;source=rome-colosseum-tours-guide" target="_blank" rel="sponsored nofollow noopener">Anker Nano 10,000 mAh power bank on Amazon</a> (paid link)</p>
-  <p>Using paper tickets? Keep them with your identification in a zippered wallet so you can show both at the entrance without digging through your bag. <a href="https://api.gubbu.io/go/amazon?asin=B01C7UO2N6&amp;market=US&amp;source=rome-colosseum-tours-guide" target="_blank" rel="sponsored nofollow noopener">Amazon Basics RFID-blocking passport wallet on Amazon</a> (paid link)</p>
+  <p>If your phone doubles as your ticket and audio guide, a pocket charger can carry you through the Forum and Palatine Hill. Check that the cable fits your phone. <a href="https://gubbu-api.westleylabs.com/go/amazon?asin=B0C9CJKCH3&amp;market=US&amp;source=rome-colosseum-tours-guide" target="_blank" rel="sponsored nofollow noopener">Anker Nano 10,000 mAh power bank on Amazon</a> (paid link)</p>
+  <p>Using paper tickets? Keep them with your identification in a zippered wallet so you can show both at the entrance without digging through your bag. <a href="https://gubbu-api.westleylabs.com/go/amazon?asin=B01C7UO2N6&amp;market=US&amp;source=rome-colosseum-tours-guide" target="_blank" rel="sponsored nofollow noopener">Amazon Basics RFID-blocking passport wallet on Amazon</a> (paid link)</p>
   <a href="/travel-essentials">Open the full packing checklist</a>
 </aside>
 
@@ -474,7 +474,7 @@ Most tours include:
 <div class="bg-gradient-to-r from-primary-50 to-primary-100 rounded-xl p-8 mb-6">
   <h3 class="text-2xl font-bold mb-4">🎯 Ready to Experience Ancient Rome?</h3>
   <p class="text-gray-700 mb-6">From $20 budget tours to $92 exclusive underground experiences, there's a perfect Colosseum tour for every traveler. All tours include skip-the-line access, verified reviews from 160,000+ visitors, and flexible cancellation.</p>
-  <a href="https://gubbu-api.proudwater-f3417084.eastus2.azurecontainerapps.io/go/activities" target="_blank" rel="nofollow noopener" class="inline-block bg-primary-600 text-white px-6 py-3 rounded-lg hover:bg-primary-700 transition-colors">
+  <a href="https://gubbu-api.westleylabs.com/go/activities" target="_blank" rel="nofollow noopener" class="inline-block bg-primary-600 text-white px-6 py-3 rounded-lg hover:bg-primary-700 transition-colors">
     👉 Book Your Colosseum Tour Now
   </a>
 </div>

@@ -2,7 +2,7 @@
 title: "Westin Carlsbad Resort & Spa: A Relaxing Coastal Stay in Southern California"
 description: "Complete guide to Westin Carlsbad Resort & Spa. Perfect for relaxation, family getaways, and easy access to LEGOLAND, beaches, and San Diego attractions."
 date: 2026-01-16
-author: "Gubbu Travel Team"
+author: "Westley Labs Travel Team"
 category: "Destinations"
 tags: ["Carlsbad", "California", "resort", "spa", "beach", "family travel", "coastal getaway", "San Diego"]
 featured: true
@@ -92,7 +92,7 @@ After checking in, you'll find plenty to do nearby—whether you want adventure,
 <div class="bg-primary-50 rounded-lg p-6 mb-8">
   <h3 class="text-xl font-bold mb-3">🎯 Explore Carlsbad Activities</h3>
   <p class="mb-4">Discover curated experiences, tours, and attractions in the Carlsbad and San Diego area.</p>
-  <a href="https://gubbu-api.proudwater-f3417084.eastus2.azurecontainerapps.io/go/activities" target="_blank" rel="nofollow noopener" class="inline-block bg-primary-600 text-white px-6 py-3 rounded-lg hover:bg-primary-700 transition-colors">
+  <a href="https://gubbu-api.westleylabs.com/go/activities" target="_blank" rel="nofollow noopener" class="inline-block bg-primary-600 text-white px-6 py-3 rounded-lg hover:bg-primary-700 transition-colors">
     👉 Browse Carlsbad activities
   </a>
 </div>
@@ -118,7 +118,7 @@ Most travelers fly into **San Diego International Airport (SAN)**, which is the 
 <div class="bg-primary-50 rounded-lg p-6 mb-8">
   <h3 class="text-xl font-bold mb-3">✈️ Find Flights to San Diego</h3>
   <p class="mb-4">Compare flight options and travel dates for San Diego International Airport (SAN).</p>
-  <a href="https://gubbu-api.proudwater-f3417084.eastus2.azurecontainerapps.io/go/flights" target="_blank" rel="nofollow noopener" class="inline-block bg-primary-600 text-white px-6 py-3 rounded-lg hover:bg-primary-700 transition-colors">
+  <a href="https://gubbu-api.westleylabs.com/go/flights" target="_blank" rel="nofollow noopener" class="inline-block bg-primary-600 text-white px-6 py-3 rounded-lg hover:bg-primary-700 transition-colors">
     👉 Search flights to SAN
   </a>
 </div>
@@ -134,7 +134,7 @@ When searching for accommodations, compare rates and availability across multipl
 <div class="bg-primary-50 rounded-lg p-6 mb-8">
   <h3 class="text-xl font-bold mb-3">🏨 Find Hotels in Carlsbad</h3>
   <p class="mb-4">Compare accommodation options including Westin Carlsbad and other properties in the area.</p>
-  <a href="https://gubbu-api.proudwater-f3417084.eastus2.azurecontainerapps.io/go/hotels" target="_blank" rel="nofollow noopener" class="inline-block bg-primary-600 text-white px-6 py-3 rounded-lg hover:bg-primary-700 transition-colors">
+  <a href="https://gubbu-api.westleylabs.com/go/hotels" target="_blank" rel="nofollow noopener" class="inline-block bg-primary-600 text-white px-6 py-3 rounded-lg hover:bg-primary-700 transition-colors">
     👉 Search Carlsbad hotels
   </a>
 </div>
@@ -188,7 +188,7 @@ Explore our destination guides and compare options before committing.
 <div class="bg-gradient-to-r from-primary-50 to-primary-100 rounded-xl p-8 mb-6">
   <h3 class="text-2xl font-bold mb-4">🌊 Not Sure if Carlsbad is Right for You?</h3>
   <p class="text-gray-700 mb-6">Tell Gubbu your travel goals—relaxation, family time, or short workation—and we'll help you narrow it down with personalized recommendations.</p>
-  <a href="https://gubbu.io" target="_blank" rel="nofollow noopener" class="inline-block bg-primary-600 text-white px-6 py-3 rounded-lg hover:bg-primary-700 transition-colors">
+  <a href="https://gubbu.westleylabs.com" target="_blank" rel="nofollow noopener" class="inline-block bg-primary-600 text-white px-6 py-3 rounded-lg hover:bg-primary-700 transition-colors">
     👉 Start planning your California trip
   </a>
 </div>

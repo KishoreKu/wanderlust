@@ -1,5 +1,7 @@
 import { createElement, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
+import { listen, speak } from '../speech';
+import { travelEntry } from '../services';
 import ReactMarkdown from 'react-markdown';
 import {
   ArrowUp,
@@ -57,7 +59,7 @@ const travelIdeas = [
 const connections = [
   ['Email', Mail, 'Draft messages here. Gmail and Outlook account access is not connected.'],
   ['Calendar', CalendarDays, 'Plan your schedule here. Reading and updating your calendar requires an integration.'],
-  ['Cloud files', FileText, 'Attach local text files, images, or screen snapshots now. Drive and Dropbox connections are coming later.'],
+  ['Cloud files', FileText, 'Attach local text files. OneDrive access is planned.'],
   ['Travel & booking', Compass, 'Explore Gubbu’s travel tools with confirm-first action cards. Purchases happen on booking partner sites.'],
 ];
 
@@ -70,11 +72,13 @@ const ACTION_ICONS = {
 };
 
 const MAX_IMAGE_BYTES = 4 * 1024 * 1024;
+const photosUrl = import.meta.env.VITE_PHOTOS_URL || '/photos.html';
+const vision = import.meta.env.VITE_ENABLE_VISION === 'true';
 const ALLOWED_IMAGE_TYPES = new Set(['image/png', 'image/jpeg', 'image/webp']);
 
-function loadHistory() {
+function loadHistory(key) {
   try {
-    const value = JSON.parse(localStorage.getItem('gubbu-conversations') || '[]');
+    const value = JSON.parse(localStorage.getItem(key) || '[]');
     return Array.isArray(value)
       ? value.filter((c) => c.id && typeof c.title === 'string' && Array.isArray(c.messages)).slice(0, 20)
       : [];
@@ -145,9 +149,8 @@ async function readScreenSnapshot() {
   }
 }
 
-export function Assistant({ initialQuery = '', initialMode = '', autoListen = false, modal = false, onClose = null }) {
+export function Assistant({ auth, initialQuery = '', initialMode = '', autoListen = false, modal = false, onClose = null }) {
   const location = useLocation();
-  const navigate = useNavigate();
 
   const searchParams = new URLSearchParams(location.search);
   const urlQuery = modal ? '' : (searchParams.get('q') || '');
@@ -159,7 +162,8 @@ export function Assistant({ initialQuery = '', initialMode = '', autoListen = fa
     return modes.some(([name]) => name === candidate) ? candidate : 'Ask';
   })();
 
-  const [history, setHistory] = useState(loadHistory);
+  const historyKey = auth?.historyKey || 'gubbu-conversations';
+  const [history, setHistory] = useState(() => loadHistory(historyKey));
   const [active, setActive] = useState(null);
   const [view, setView] = useState('Assistant');
   const [input, setInput] = useState('');
@@ -182,6 +186,7 @@ export function Assistant({ initialQuery = '', initialMode = '', autoListen = fa
   const fileInput = useRef(null);
   const textInput = useRef(null);
   const recognition = useRef(null);
+  const playback = useRef(null);
   const request = useRef(null);
   const end = useRef(null);
   const liveVoiceRef = useRef(false);
@@ -212,20 +217,18 @@ export function Assistant({ initialQuery = '', initialMode = '', autoListen = fa
 
   useEffect(() => {
     try {
-      localStorage.setItem('gubbu-conversations', JSON.stringify(serializeHistory(history)));
+      localStorage.setItem(historyKey, JSON.stringify(serializeHistory(history)));
     } catch {
       /* Storage may be disabled or full. */
     }
-  }, [history]);
+  }, [history, historyKey]);
 
   useEffect(() => {
     end.current?.scrollIntoView?.({ behavior: 'smooth' });
   }, [history, busy, streamingText]);
 
   const stopSpeaking = useCallback(() => {
-    if (typeof window !== 'undefined' && window.speechSynthesis) {
-      window.speechSynthesis.cancel();
-    }
+    playback.current?.();
     setSpeaking(false);
   }, []);
 
@@ -261,89 +264,40 @@ export function Assistant({ initialQuery = '', initialMode = '', autoListen = fa
   useEffect(() => () => {
     recognition.current?.abort?.();
     request.current?.abort();
-    if (typeof window !== 'undefined' && window.speechSynthesis) {
-      window.speechSynthesis.cancel();
-    }
+    playback.current?.();
   }, []);
 
   const startListening = useCallback(() => {
-    const Speech = typeof window !== 'undefined' && (window.SpeechRecognition || window.webkitSpeechRecognition);
-    if (!Speech) {
-      setError('Voice input is unavailable in this browser. You can type your request instead.');
-      setLiveVoice(false);
-      return false;
-    }
+    recognition.current?.stop();
     stopSpeaking();
-    const session = new Speech();
-    recognition.current = session;
-    session.lang = 'en-US';
-    session.continuous = false;
-    session.interimResults = true;
-
-    let finalText = '';
-    session.onresult = (e) => {
-      let interim = '';
-      for (let i = e.resultIndex; i < e.results.length; i += 1) {
-        const piece = e.results[i][0].transcript;
-        if (e.results[i].isFinal) {
-          finalText += ` ${piece}`;
-        } else {
-          interim += piece;
-        }
-      }
-      const cleanedInterim = interim.replace(/\b(google|goo boo|gu bu)\b/gi, 'Gubbu').trim();
-      setInterimTranscript(cleanedInterim);
-      if (finalText.trim()) {
-        const cleanedFinal = finalText.replace(/\b(google|goo boo|gu bu)\b/gi, 'Gubbu').trim();
-        finalText = '';
-        setInterimTranscript('');
-        if (liveVoiceRef.current) {
-          submitMessageRef.current?.(cleanedFinal, { fromVoice: true });
-        } else {
-          setInput((previous) => `${previous} ${cleanedFinal}`.trim());
-        }
-      }
-    };
-    session.onend = () => {
+    setListening(true);
+    setError('');
+    recognition.current = listen(auth, text => {
+      if (liveVoiceRef.current) submitMessageRef.current?.(text, { fromVoice: true });
+      else setInput(previous => (previous + ' ' + text).trim());
+    }, setInterimTranscript, () => {
       setListening(false);
       setInterimTranscript('');
-    };
-    session.onerror = (evt) => {
-      setListening(false);
-      setInterimTranscript('');
-      if (evt?.error !== 'aborted' && evt?.error !== 'no-speech') {
-        setError('Microphone unavailable. Check your browser microphone permission.');
-      }
-    };
-    try {
-      session.start();
-      setListening(true);
-      setError('');
-      return true;
-    } catch {
-      setError('Voice input could not start. Please try again.');
-      return false;
-    }
-  }, [stopSpeaking]);
+    }, message => {
+      setError(message);
+      setLiveVoice(false);
+    });
+  }, [auth, stopSpeaking]);
 
   const speakText = useCallback((text, { resumeAfter = false } = {}) => {
-    if (typeof window === 'undefined' || !window.speechSynthesis) return;
     const clean = stripMarkdownForSpeech(text);
     if (!clean) return;
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(clean);
-    utterance.onstart = () => setSpeaking(true);
-    utterance.onend = () => {
+    stopSpeaking();
+    setSpeaking(true);
+    playback.current = speak(auth, clean, () => {
       setSpeaking(false);
-      if (resumeAfter && liveVoiceRef.current) {
-        setTimeout(() => {
-          if (liveVoiceRef.current) startListening();
-        }, 450);
-      }
-    };
-    utterance.onerror = () => setSpeaking(false);
-    window.speechSynthesis.speak(utterance);
-  }, [startListening]);
+      if (resumeAfter && liveVoiceRef.current) startListening();
+    }, message => {
+      setSpeaking(false);
+      setLiveVoice(false);
+      setError(message);
+    });
+  }, [auth, startListening, stopSpeaking]);
 
   function dictate() {
     if (listening) {
@@ -383,6 +337,7 @@ export function Assistant({ initialQuery = '', initialMode = '', autoListen = fa
   }
 
   async function processImageFile(chosen) {
+    if (!vision) return setError('This assistant accepts text files only.');
     if (!ALLOWED_IMAGE_TYPES.has(chosen.type)) {
       setError('Choose a PNG, JPEG, or WebP image.');
       return;
@@ -410,7 +365,7 @@ export function Assistant({ initialQuery = '', initialMode = '', autoListen = fa
       return;
     }
     if (!/\.(txt|md|csv)$/i.test(chosen.name) || chosen.size > 50000) {
-      setError('Choose a .txt/.md/.csv file (<50 KB) or a PNG/JPEG/WebP image (<4 MB).');
+      setError('Choose a .txt/.md/.csv file (<50 KB) .');
       return;
     }
     try {
@@ -457,7 +412,8 @@ export function Assistant({ initialQuery = '', initialMode = '', autoListen = fa
       window.open(action.url, '_blank', 'noopener,noreferrer');
     } else {
       if (modal && onClose) onClose();
-      navigate(action.url);
+      const target = new URL(action.url, window.location.origin);
+      if (target.origin === window.location.origin) window.location.assign(target.href);
     }
   }
 
@@ -489,6 +445,11 @@ export function Assistant({ initialQuery = '', initialMode = '', autoListen = fa
 
     recognition.current?.stop();
     stopSpeaking();
+    const photoRequest = /^(?:please )?(?:show|find|search|open)(?: me| for)? my (?:photos|pictures|images)\b(?: (?:of|from|in|for))?\s*(.*)$/i.exec(trimmed);
+    if (photoRequest && !image && !file) {
+      window.location.assign(photosUrl + '#' + encodeURIComponent(photoRequest[1].slice(0, 300)));
+      return;
+    }
     const id = active || crypto.randomUUID();
     const usedMode = overrideMode || mode;
     const userMessage = {
@@ -517,7 +478,7 @@ export function Assistant({ initialQuery = '', initialMode = '', autoListen = fa
     const timeout = setTimeout(() => controller.abort(), 60000);
 
     try {
-      const base = import.meta.env.VITE_API_BASE_URL || (import.meta.env.DEV ? '/api-proxy' : 'https://api.gubbu.io');
+      const base = import.meta.env.VITE_API_BASE_URL || (import.meta.env.DEV ? '/api-proxy' : 'https://gubbu-api.westleylabs.com');
       const payloadMessages = next.map((m) => ({
         role: m.role,
         content: m.content + (m.attachment ? `\n\nAttached document (${m.attachment.name}):\n${m.attachment.content}` : ''),
@@ -526,7 +487,7 @@ export function Assistant({ initialQuery = '', initialMode = '', autoListen = fa
 
       const response = await fetch(`${base}/assistant`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', ...await auth?.headers() },
         signal: controller.signal,
         body: JSON.stringify({
           mode: usedMode,
@@ -629,7 +590,7 @@ export function Assistant({ initialQuery = '', initialMode = '', autoListen = fa
       setBusy(false);
       request.current = null;
     }
-  }, [active, busy, conversation?.title, file, image, input, location.pathname, messages, mode, stopSpeaking, speakText]);
+  }, [active, auth, busy, conversation?.title, file, image, input, location.pathname, messages, mode, stopSpeaking, speakText]);
 
   useEffect(() => {
     submitMessageRef.current = submitMessage;
@@ -638,8 +599,12 @@ export function Assistant({ initialQuery = '', initialMode = '', autoListen = fa
   useEffect(() => {
     const startQuery = (initialQuery || urlQuery).trim();
     if (startQuery && !hasAutoRunRef.current) {
-      hasAutoRunRef.current = true;
-      submitMessage(startQuery, { overrideMode: resolvedInitialMode });
+      // Wait until the mount survives StrictMode's initial cleanup.
+      const timer = setTimeout(() => {
+        hasAutoRunRef.current = true;
+        submitMessage(startQuery, { overrideMode: resolvedInitialMode });
+      }, 0);
+      return () => clearTimeout(timer);
     }
   }, [initialQuery, urlQuery, resolvedInitialMode, submitMessage]);
 
@@ -664,7 +629,8 @@ export function Assistant({ initialQuery = '', initialMode = '', autoListen = fa
           <span className="brand-symbol"><Layers size={23} /></span>gubbu<span className="brand-dot">.</span>
         </Link>
         <button className="new-chat" onClick={newChat} disabled={busy}><Plus size={18} /> New conversation</button>
-        <nav aria-label="Workspace">
+        <nav aria-label="Workspace" className="flex-wrap">
+          <button onClick={() => window.location.assign(photosUrl)}><ImageIcon size={18} />Photos</button>
           {[['Assistant', Sparkles], ['Library', FileText], ['Connections', Link2]].map(([label, Icon]) => (
             <button key={label} className={view === label ? 'selected' : ''} onClick={() => setView(label)}>
               {createElement(Icon, { size: 18 })}{label}{label === 'Connections' && <span className="nav-count">4</span>}
@@ -689,9 +655,9 @@ export function Assistant({ initialQuery = '', initialMode = '', autoListen = fa
           )}
         </div>
         <div className="sidebar-bottom">
-          <Link to="/travel" onClick={() => { if (modal && onClose) onClose(); }}>
-            <Compass size={18} /> Explore Gubbu travel<ArrowUpRight size={14} />
-          </Link>
+          <a href={travelEntry}>
+            <Compass size={18} /> Westley Labs Travel<ArrowUpRight size={14} />
+          </a>
           <div className="local-profile"><span>Y</span><div>Your workspace<small>Saved on this device</small></div></div>
         </div>
       </aside>
@@ -704,6 +670,7 @@ export function Assistant({ initialQuery = '', initialMode = '', autoListen = fa
             <span className="header-muted">{mode === 'Travel' ? 'Travel & experiences guide' : 'Your everyday AI'}</span>
           </span>
           <div className="header-controls">
+            {auth && <button disabled={busy} onClick={auth.logout}>Sign out</button>}
             <button
               type="button"
               className={`safety-pill ${safeMode ? 'is-safe' : ''}`}
@@ -732,12 +699,12 @@ export function Assistant({ initialQuery = '', initialMode = '', autoListen = fa
             {!messages.length && !streamingText ? (
               <>
                 <div className="welcome-mark"><Sparkles size={30} strokeWidth={1.4} /></div>
-                <p className="welcome-intro">{mode === 'Travel' ? 'Grounded in Gubbu guides.' : 'Big ideas. Everyday things.'}</p>
+                <p className="welcome-intro">{mode === 'Travel' ? 'Westley Labs Travel' : 'Big ideas. Everyday things.'}</p>
                 <h1>{mode === 'Travel' ? <>Where are we<br />headed next?</> : <>What can we make<br />happen today?</>}</h1>
                 <p className="welcome-description">
                   {mode === 'Travel'
-                    ? <>Ask about destinations, itineraries, or share a screenshot.<br className="mobile-break" /> Confirm-first cards keep you in control.</>
-                    : <>Think, write, talk hands-free, or share a screen snapshot.<br className="mobile-break" /> Start with whatever’s on your mind.</>}
+                    ? <>Tell me your dates, budget and starting point.<br className="mobile-break" /> I can help you compare destinations and plan each day.</>
+                    : <>Think, write, plan, or talk hands-free.<br className="mobile-break" /> Start with whatever’s on your mind.</>}
                 </p>
               </>
             ) : (
@@ -882,7 +849,7 @@ export function Assistant({ initialQuery = '', initialMode = '', autoListen = fa
               <textarea
                 ref={textInput}
                 aria-label="Ask Gubbu"
-                placeholder={mode === 'Travel' ? 'Ask about flights, hotels, or itineraries… (or paste a screenshot)' : 'Ask anything, paste a screenshot, or give me something to do…'}
+                placeholder={mode === 'Travel' ? 'Ask about flights, hotels, or itineraries…' : 'Ask anything or give me something to do…'}
                 value={input}
                 maxLength={12000}
                 disabled={busy}
@@ -911,13 +878,13 @@ export function Assistant({ initialQuery = '', initialMode = '', autoListen = fa
                   ))}
                 </div>
                 <div className="composer-actions">
-                  <input ref={fileInput} type="file" accept=".txt,.md,.csv,image/png,image/jpeg,image/webp" hidden onChange={attach} />
-                  <button type="button" disabled={busy} aria-label="Attach file or image" title="Attach text (.txt/.md/.csv) or image" onClick={() => fileInput.current.click()}>
+                  <input ref={fileInput} type="file" accept={vision ? '.txt,.md,.csv,image/png,image/jpeg,image/webp' : '.txt,.md,.csv'} hidden onChange={attach} />
+                  <button type="button" disabled={busy} aria-label="Attach file" title="Attach a text file (.txt, .md or .csv)" onClick={() => fileInput.current.click()}>
                     <Paperclip size={18} />
                   </button>
-                  <button type="button" disabled={busy} aria-label="Capture screen snapshot" title="Share a single screen snapshot (privacy-first)" onClick={captureScreen}>
+                  {vision && <button type="button" disabled={busy} aria-label="Capture screen snapshot" title="Share a single screen snapshot (privacy-first)" onClick={captureScreen}>
                     <Monitor size={18} />
-                  </button>
+                  </button>}
                   {speaking && (
                     <button type="button" aria-label="Stop speaking" title="Stop speaking" className="is-speaking" onClick={stopSpeaking}>
                       <VolumeX size={18} />
@@ -946,7 +913,7 @@ export function Assistant({ initialQuery = '', initialMode = '', autoListen = fa
             <p className="composer-note">
               {mode === 'Web'
                 ? 'Web mode helps prepare searches. Live browsing is not connected yet.'
-                : 'Press Esc twice anytime to halt voice & generation. Screen snapshots send a single frame only.'}
+                : 'Press Esc twice anytime to halt voice & generation. Attachments are sent to the AI service.'}
             </p>
 
             {!messages.length && !streamingText && (
@@ -992,13 +959,13 @@ export function Assistant({ initialQuery = '', initialMode = '', autoListen = fa
                     {createElement(Icon, { size: 24 })}
                     <div><h2>{name}</h2><p>{description}</p></div>
                     {name === 'Travel & booking' ? (
-                      <Link to="/travel" onClick={() => { if (modal && onClose) onClose(); }}>Explore<ArrowUpRight size={15} /></Link>
+                      <a href={travelEntry}>Explore<ArrowUpRight size={15} /></a>
                     ) : (
                       <span className="connection-status">Not connected</span>
                     )}
                   </article>
                 ))}
-                <div className="available-tools"><Check size={18} /> Available now: AI conversation, Travel RAG, live voice loop, screen snapshots, confirm-first action cards, and local text attachments.</div>
+                <div className="available-tools"><Check size={18} /> Ask questions, plan trips, dictate a message or attach a text file.</div>
               </div>
             ) : (
               <div className="library-list">
@@ -1023,7 +990,7 @@ export function Assistant({ initialQuery = '', initialMode = '', autoListen = fa
                   <div className="library-empty">
                     <Search size={30} />
                     <h2>Your ideas will live here.</h2>
-                    <p>Start a conversation or attach a text file or screenshot to get going.</p>
+                    <p>Start a conversation or attach a text file to get going.</p>
                     <button className="new-chat" onClick={newChat}><Plus size={16} /> Start a conversation</button>
                   </div>
                 )}
@@ -1033,7 +1000,7 @@ export function Assistant({ initialQuery = '', initialMode = '', autoListen = fa
         )}
         <footer className="workspace-footer">
           <span>One place. More possibilities.</span>
-          <Link to="/privacy-policy" onClick={() => { if (modal && onClose) onClose(); }}>Privacy</Link>
+          <a href="/privacy-policy">Privacy</a>
         </footer>
       </div>
     </div>

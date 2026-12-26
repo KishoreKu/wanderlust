@@ -74,7 +74,7 @@ try {
             metadata[slug] = {
                 title: frontmatter.title || 'Gubbu Blog',
                 description: description,
-                image: frontmatter.image || 'https://gubbu.io/og-image.jpg', // Fallback image
+                image: frontmatter.image || 'https://travel.westleylabs.com/og-image.jpg', // Fallback image
                 date: frontmatter.date,
                 author: frontmatter.author,
                 category: frontmatter.category

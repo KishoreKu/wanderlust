@@ -56,7 +56,8 @@ export function NewsletterPopup() {
         setSubscribeStatus('loading');
 
         try {
-            const response = await fetch('/api/subscribe.php', {
+            const base = import.meta.env.VITE_API_BASE_URL || (import.meta.env.DEV ? '/api-proxy' : 'https://gubbu-api.westleylabs.com');
+            const response = await fetch(base + '/subscribe', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -145,7 +146,7 @@ export function NewsletterPopup() {
 
                             {subscribeStatus === 'success' && (
                                 <p className="text-green-600 font-medium text-center text-sm">
-                                    🎉 Success! Check your email for confirmation.
+                                    Check your email to confirm your subscription.
                                 </p>
                             )}
 

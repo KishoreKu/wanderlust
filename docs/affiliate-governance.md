@@ -30,7 +30,7 @@ This document defines hard guardrails for outbound links and affiliate routing i
 ## AI Output Link Control
 
 - AI is not allowed to generate raw affiliate URLs.
-- AI outputs may only include `https://api.gubbu.io/go/*`.
+- AI outputs may only include `https://gubbu-api.westleylabs.com/go/*` after its DNS and TLS binding are verified.
 
 ## Content Affiliate Safety
 

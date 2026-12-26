@@ -1,30 +1,9 @@
-name: Deploy Backend to Azure Container Apps
-
-on:
-  push:
-    branches:
-      - main
-    paths:
-      - 'backend/**'
-  workflow_dispatch:
-
+name: Legacy backend migration notice
+on: workflow_dispatch
 jobs:
-  build-and-deploy:
+  retired:
     runs-on: ubuntu-latest
-    name: Build and Deploy Backend
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v3
-
-      - name: Log in to Azure
-        uses: azure/login@v1
-        with:
-          creds: ${{ secrets.AZURE_CREDENTIALS }}
-
-      - name: Build and Deploy Container App
-        uses: azure/container-apps-deploy-action@v1
-        with:
-          appSourcePath: ${{ github.workspace }}/backend
-          acrName: 'ca7893dc9fe5acr'
-          containerAppName: 'gubbu-api'
-          resourceGroup: 'gubbu-rg'
+      - run: |
+          echo "::error::Python deployment retired. Use the Azure API workflow in gubbu-api."
+          exit 1

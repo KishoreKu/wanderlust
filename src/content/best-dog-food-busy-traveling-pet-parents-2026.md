@@ -2,7 +2,7 @@
 title: "Best Dog Food for Busy & Traveling Pet Parents (2026 Guide)"
 description: "A practical guide to choosing the right dog food when you travel often, work long hours, or juggle multiple responsibilities. Make decisions based on your lifestyle, not just brand names."
 date: 2026-01-06
-author: "Gubbu Lifestyle Team"
+author: "Westley Labs Lifestyle Team"
 category: "Pet Care"
 tags: ["dog food", "pet care", "travel tips", "busy lifestyle", "pet parents", "2026 guide"]
 featured: true
@@ -66,7 +66,7 @@ Before picking any product, ask yourself these 4 questions:
 <div class="bg-primary-50 rounded-lg p-6 mb-8">
   <h3 class="text-xl font-bold mb-3">💡 Not sure where to start?</h3>
   <p class="mb-4">Explore dog food options that fit your specific lifestyle and travel needs.</p>
-  <a href="https://api.gubbu.io/go/amazon?market=US&query=dog%20food%20for%20busy%20pet%20parents&source=best-dog-food-busy-traveling-pet-parents-2026" target="_blank" rel="sponsored nofollow noopener" class="inline-block bg-primary-600 text-white px-6 py-3 rounded-lg hover:bg-primary-700 transition-colors">
+  <a href="https://gubbu-api.westleylabs.com/go/amazon?market=US&query=dog%20food%20for%20busy%20pet%20parents&source=best-dog-food-busy-traveling-pet-parents-2026" target="_blank" rel="sponsored nofollow noopener" class="inline-block bg-primary-600 text-white px-6 py-3 rounded-lg hover:bg-primary-700 transition-colors">
     👉 Find the right dog food for your lifestyle
   </a>
 </div>
@@ -128,8 +128,8 @@ These options reduce stress for both you and your dog while traveling.
 <aside class="packing-picks">
   <h3>Pack for your dog’s next meal</h3>
   <p class="packing-disclosure">As an Amazon Associate, Gubbu earns from qualifying purchases.</p>
-  <p>Measure your dog’s usual dry food before you leave. Check how many meals fit in a 14-cup bag and roll the top down as you use it. <a href="https://api.gubbu.io/go/amazon?asin=B07G7GPVZ2&amp;market=US&amp;source=best-dog-food-busy-traveling-pet-parents-2026" target="_blank" rel="sponsored nofollow noopener">(re)zip roll-top pet food bag, 14 cups on Amazon</a> (paid link)</p>
-  <p>At a rest stop, use one bowl for food and the other for water. Once they’re clean and dry, clip them to your day bag. <a href="https://api.gubbu.io/go/amazon?asin=B07VT1468W&amp;market=US&amp;source=best-dog-food-busy-traveling-pet-parents-2026" target="_blank" rel="sponsored nofollow noopener">Collapsible pet bowls with carabiners, 2-pack on Amazon</a> (paid link)</p>
+  <p>Measure your dog’s usual dry food before you leave. Check how many meals fit in a 14-cup bag and roll the top down as you use it. <a href="https://gubbu-api.westleylabs.com/go/amazon?asin=B07G7GPVZ2&amp;market=US&amp;source=best-dog-food-busy-traveling-pet-parents-2026" target="_blank" rel="sponsored nofollow noopener">(re)zip roll-top pet food bag, 14 cups on Amazon</a> (paid link)</p>
+  <p>At a rest stop, use one bowl for food and the other for water. Once they’re clean and dry, clip them to your day bag. <a href="https://gubbu-api.westleylabs.com/go/amazon?asin=B07VT1468W&amp;market=US&amp;source=best-dog-food-busy-traveling-pet-parents-2026" target="_blank" rel="sponsored nofollow noopener">Collapsible pet bowls with carabiners, 2-pack on Amazon</a> (paid link)</p>
   <a href="/travel-essentials">Open the full packing checklist</a>
 </aside>
 
@@ -174,7 +174,7 @@ And that's exactly the kind of decision Gubbu exists to help with.
 <div class="bg-gradient-to-r from-primary-50 to-primary-100 rounded-xl p-8 mb-6">
   <h3 class="text-2xl font-bold mb-4">Make Smarter Lifestyle Choices</h3>
   <p class="text-gray-700 mb-6">From travel to everyday decisions, Gubbu helps you navigate modern life with confidence.</p>
-  <a href="https://api.gubbu.io/go/amazon?market=US&query=vet%20recommended%20dog%20food&source=best-dog-food-busy-traveling-pet-parents-2026" target="_blank" rel="sponsored nofollow noopener" class="inline-block bg-primary-600 text-white px-6 py-3 rounded-lg hover:bg-primary-700 transition-colors">
+  <a href="https://gubbu-api.westleylabs.com/go/amazon?market=US&query=vet%20recommended%20dog%20food&source=best-dog-food-busy-traveling-pet-parents-2026" target="_blank" rel="sponsored nofollow noopener" class="inline-block bg-primary-600 text-white px-6 py-3 rounded-lg hover:bg-primary-700 transition-colors">
     👉 Explore lifestyle solutions on Gubbu
   </a>
 </div>

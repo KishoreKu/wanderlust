@@ -72,7 +72,7 @@ export function PrivacyPolicy() {
                                     <div>
                                         <p className="text-gray-900 font-semibold mb-1">Questions?</p>
                                         <p className="text-gray-700 text-sm">
-                                            Contact us anytime at <a href="mailto:hello@gubbu.io" className="text-primary-600 hover:underline">hello@gubbu.io</a>
+                                            Contact us anytime at <a href="mailto:hello@westleylabs.com" className="text-primary-600 hover:underline">hello@westleylabs.com</a>
                                         </p>
                                     </div>
                                 </div>

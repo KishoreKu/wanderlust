@@ -11,7 +11,7 @@ export function Hotels() {
   const inputRef = useRef(null);
   const suggestionsRef = useRef(null);
 
-  const MAPBOX_TOKEN = import.meta.env.VITE_MAPBOX_ACCESS_TOKEN;
+  const searchId = useRef(0);
 
   // Close suggestions when clicking outside
   useEffect(() => {
@@ -26,25 +26,11 @@ export function Hotels() {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  // Debounce function to avoid too many API calls
-  const debounce = (func, wait) => {
-    let timeout;
-    return (...args) => {
-      clearTimeout(timeout);
-      timeout = setTimeout(() => func(...args), wait);
-    };
-  };
-
-  // Fetch city suggestions from Mapbox API
-  const fetchCitySuggestions = async (query) => {
-    if (!query || query.length < 2) {
-      setSuggestions([]);
-      setShowSuggestions(false);
-      return;
-    }
-
-    if (!MAPBOX_TOKEN || MAPBOX_TOKEN === 'your_mapbox_token_here') {
-      // Fallback to manual list if no API key
+  useEffect(() => {
+    if (city.trim().length < 2 || !showSuggestions) return;
+    const id = searchId.current;
+    const controller = new AbortController();
+    const timer = setTimeout(async () => {
       const fallbackCities = [
         { name: 'New York City', country: 'USA' },
         { name: 'Las Vegas', country: 'USA' },
@@ -58,58 +44,31 @@ export function Hotels() {
         { name: 'Singapore', country: 'Singapore' }
       ];
 
-      const filtered = fallbackCities.filter(city =>
-        city.name.toLowerCase().includes(query.toLowerCase())
-      );
-      setSuggestions(filtered.map(city => ({
-        place_name: `${city.name}, ${city.country}`,
-        text: city.name,
-        context: [{ text: city.country }]
-      })));
-      setShowSuggestions(true);
-      return;
-    }
-
-    setIsLoading(true);
-
-    try {
-      const response = await fetch(
-        `https://api.mapbox.com/geocoding/v5/mapbox.places/${encodeURIComponent(query)}.json?` +
-        `access_token=${MAPBOX_TOKEN}&` +
-        `types=place,locality&` + // Only cities and towns
-        `limit=8&` + // Max 8 suggestions
-        `language=en`
-      );
-
-      const data = await response.json();
-
-      if (data.features && data.features.length > 0) {
-        setSuggestions(data.features);
-        setShowSuggestions(true);
-      } else {
-        setSuggestions([]);
-        setShowSuggestions(false);
-      }
-    } catch (error) {
-      console.error('Error fetching city suggestions:', error);
-      setSuggestions([]);
-    } finally {
+      setIsLoading(true);
+      let rows = [];
+      try {
+        const base = import.meta.env.VITE_API_BASE_URL || (import.meta.env.DEV ? '/api-proxy' : 'https://gubbu-api.westleylabs.com');
+        const response = await fetch(base + '/cities?q=' + encodeURIComponent(city.trim()), { signal: controller.signal });
+        if (response.ok) rows = await response.json();
+      } catch { /* Keep manual entry available when offline. */ }
+      if (id !== searchId.current || controller.signal.aborted) return;
+      setSuggestions(rows.length ? rows : fallbackCities
+        .filter(item => item.name.toLowerCase().includes(city.trim().toLowerCase()))
+        .map(item => ({ text: item.name, country: item.country })));
       setIsLoading(false);
-    }
-  };
+    }, 300);
+    return () => { controller.abort(); clearTimeout(timer); };
+  }, [city, showSuggestions]);
 
-  // Debounced version of fetch function
-  const debouncedFetch = useRef(
-    debounce((query) => fetchCitySuggestions(query), 300)
-  ).current;
-
-  const handleCityChange = (value) => {
+  const handleCityChange = value => {
+    searchId.current++;
+    setSuggestions([]);
+    setIsLoading(false);
     setCity(value);
-    debouncedFetch(value);
+    setShowSuggestions(value.trim().length >= 2);
   };
 
-  const selectCity = (suggestion) => {
-    // Extract city name from Mapbox response
+  const selectCity = suggestion => {
     const cityName = suggestion.text || suggestion.place_name.split(',')[0];
     setCity(cityName);
     setShowSuggestions(false);
@@ -131,7 +90,7 @@ export function Hotels() {
       src: cityName ? 'web_hotels_city' : 'web_hotels'
     });
 
-    window.open(`https://gubbu-api.proudwater-f3417084.eastus2.azurecontainerapps.io/go/hotels?${params.toString()}`, '_blank');
+    window.open(`https://gubbu-api.westleylabs.com/go/hotels?${params.toString()}`, '_blank');
   };
 
   const popularCities = [
@@ -163,13 +122,6 @@ export function Hotels() {
       a: 'Some partners restore recent searches. You can always update the fields before searching.'
     }
   ];
-
-  // Helper function to extract country from Mapbox context
-  const getCountryFromContext = (context) => {
-    if (!context) return '';
-    const countryContext = context.find(c => c.id && c.id.startsWith('country'));
-    return countryContext ? countryContext.text : '';
-  };
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -246,7 +198,7 @@ export function Hotels() {
                               {suggestion.text || suggestion.place_name.split(',')[0]}
                             </div>
                             <div className="text-sm text-gray-500">
-                              {getCountryFromContext(suggestion.context) || suggestion.place_name}
+                              {suggestion.country || suggestion.place_name}
                             </div>
                           </div>
                           <MapPin className="h-4 w-4 text-gray-400" />
@@ -256,9 +208,7 @@ export function Hotels() {
                   )}
                 </div>
                 <p className="text-xs text-gray-500 mt-1">
-                  {MAPBOX_TOKEN && MAPBOX_TOKEN !== 'your_mapbox_token_here'
-                    ? '✓ Powered by Mapbox - Search any city worldwide'
-                    : '⚠️ Using fallback mode - Add Mapbox API key for full search'}
+                  Type a city or choose a suggestion.
                 </p>
               </div>
 

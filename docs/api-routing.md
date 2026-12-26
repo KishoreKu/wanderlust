@@ -2,7 +2,9 @@
 
 This document summarizes the backend `/go/*` routing endpoints so frontend content and CTAs use the correct patterns.
 
-Base host: `https://api.gubbu.io`
+Target base host: `https://gubbu-api.westleylabs.com`
+
+The target custom hostname is not live yet. Production currently uses the Azure Container App default hostname and retains the old `api.gubbu.io` binding. Do not publish links with the target hostname until its DNS and TLS binding are verified.
 
 ## Canonical Endpoints
 
@@ -25,7 +27,7 @@ Supported params:
 - `src` (source tag, optional)
 
 Example:
-`https://api.gubbu.io/go/flights?from=EWR&to=BKK&depart=2026-02-10&return=2026-02-18&adults=2&src=blog`
+`https://gubbu-api.westleylabs.com/go/flights?from=EWR&to=BKK&depart=2026-02-10&return=2026-02-18&adults=2&src=blog`
 
 ## Hotels
 
@@ -41,7 +43,7 @@ Important:
 - Do not pass check-in/check-out dates in `/go/hotels`.
 
 Example:
-`https://api.gubbu.io/go/hotels?city=Carlsbad&country=US&adults=2&src=blog`
+`https://gubbu-api.westleylabs.com/go/hotels?city=Carlsbad&country=US&adults=2&src=blog`
 
 ## Activities
 
@@ -53,7 +55,7 @@ Supported params:
 - `src` (source tag, optional)
 
 Example:
-`https://api.gubbu.io/go/activities?city=Bangkok&country=TH&src=blog`
+`https://gubbu-api.westleylabs.com/go/activities?city=Bangkok&country=TH&src=blog`
 
 ## Amazon
 
@@ -67,8 +69,8 @@ Supported params (use one of `asin` or `query`):
 - `src` or `source` (source tag, optional)
 
 Examples:
-- `https://api.gubbu.io/go/amazon?asin=B09XYZ1234&market=US&source=blog`
-- `https://api.gubbu.io/go/amazon?query=dog%20food&market=US&source=blog`
+- `https://gubbu-api.westleylabs.com/go/amazon?asin=B09XYZ1234&market=US&source=blog`
+- `https://gubbu-api.westleylabs.com/go/amazon?query=dog%20food&market=US&source=blog`
 
 ## Rakuten
 
@@ -80,8 +82,8 @@ Supported params (use one of `url` or `query`):
 - `src` or `source` (source tag, optional)
 
 Examples:
-- `https://api.gubbu.io/go/rakuten?url=https%3A%2F%2Fwww.canadapetcare.com%2F&source=blog`
-- `https://api.gubbu.io/go/rakuten?query=dog%20food&source=blog`
+- `https://gubbu-api.westleylabs.com/go/rakuten?url=https%3A%2F%2Fwww.canadapetcare.com%2F&source=blog`
+- `https://gubbu-api.westleylabs.com/go/rakuten?query=dog%20food&source=blog`
 
 ## Governance
 

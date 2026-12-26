@@ -1,0 +1,54 @@
+.photos {
+  color: #183454;
+  background: #f7faff;
+  font: 16px/1.5 system-ui, sans-serif;
+  min-height: 100dvh;
+  box-sizing: border-box;
+  padding: 24px clamp(18px, 5vw, 100px) 60px;
+}
+.photos * { box-sizing: border-box; }
+.photos :focus-visible { outline: 3px solid #3370ee; outline-offset: 3px; }
+.photos header, .photo-tools, .photo-tools form, .photos button, .photos a {
+  display: flex; align-items: center; gap: 10px;
+}
+.photos header { justify-content: space-between; padding-bottom: 18px; border-bottom: 1px solid #dce6f2; }
+.photos button, .photos a {
+  font: inherit; color: inherit; background: transparent; border: 0; padding: 10px;
+  cursor: pointer; text-decoration: none; justify-content: center; border-radius: 9px;
+}
+.photos button:hover, .photos a:hover { background: #e2edff; }
+.photos button:disabled { opacity: .6; cursor: wait; }
+.photos .primary { background: #245fd6; color: white; padding: 12px 22px; }
+.photos .primary:hover { background: #1948a8; }
+.photos h1 { font-size: clamp(34px, 4vw, 50px); font-weight: 600; letter-spacing: -.055em; margin: 12px 0; }
+.photos p, .photos small { color: #526b85; overflow-wrap: anywhere; }
+.photos [role=alert] { color: #a0253d; text-align: center; }
+.photos [role=status] { text-align: center; }
+.photos input:not([hidden]) {
+  display: block; border: 1px solid #c3d3e5; padding: 13px; width: 100%;
+  color: inherit; background: white; border-radius: 9px; font: inherit; min-width: 0;
+}
+.photo-login, .photo-empty { max-width: 390px; margin: 9vh auto 0; text-align: center; }
+.photo-login > svg, .photo-empty > svg { color: #245fd6; }
+.photo-login form { display: grid; gap: 18px; text-align: left; margin: 30px 0 20px; }
+.photo-login input { margin-top: 6px; }
+.photo-tools { margin-top: 32px; flex-wrap: wrap; }
+.photo-tools form { flex: 1; max-width: 570px; margin-left: auto; min-width: 230px; }
+.photo-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(min(210px,100%),1fr)); gap: 5px; margin: 24px 0; }
+.photo-grid button { padding: 0; aspect-ratio: 1; background: #e6eff9; overflow: hidden; border-radius: 4px; }
+.photo-grid img { width: 100%; height: 100%; object-fit: cover; }
+.photo-grid button:hover img { opacity: .85; }
+.photo-grid button { position: relative; }
+.photo-grid button > span:last-child:not(:first-child) { position: absolute; bottom: 8px; right: 8px; background: #172339de; color: white; padding: 4px 8px; border-radius: 5px; font-size: 12px; }
+.photos dialog { background: #101b2a; border: 0; padding: 0; max-width: 94vw; color: white; }
+.photos dialog::backdrop { background: #071526ef; }
+.photos dialog img { display: block; max-width: 94vw; max-height: 78dvh; }
+.photos dialog p { color: white; margin: 14px; }
+.photos dialog button { position: absolute; top: 10px; right: 10px; background: #101b2acc; }
+.photos dialog button:hover { background: #245fd6; }
+@media (max-width: 720px) {
+  .photo-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .photo-tools form { order: 4; flex-basis: 100%; max-width: none; }
+  .photo-tools h1 { margin-right: auto; }
+  .photo-tools .primary { padding: 10px; }
+}

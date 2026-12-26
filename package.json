@@ -9,6 +9,9 @@
   },
   "scripts": {
     "dev": "vite",
+    "dev:travel": "vite --mode travel --host 127.0.0.1 --port 5174 --strictPort",
+    "build:travel": "npm run lint:affiliates && node scripts/generate-blog-metadata.js && vite build --mode travel",
+    "analytics": "node scripts/affiliate-dashboard/server.mjs",
     "build": "npm run lint:affiliates && node scripts/generate-blog-metadata.js && vite build --mode production",
     "preview": "vite preview",
     "lint": "eslint . --ext .js,.jsx",
@@ -18,8 +21,11 @@
     "postinstall": "npm run build"
   },
   "dependencies": {
+    "@azure/msal-browser": "^5.32.0",
+    "@microsoft/applicationinsights-web": "^3.4.8",
     "clsx": "^2.0.0",
     "lucide-react": "^0.460.0",
+    "microsoft-cognitiveservices-speech-sdk": "^1.53.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-linkify": "^1.0.0-alpha",

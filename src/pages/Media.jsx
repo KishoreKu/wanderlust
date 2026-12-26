@@ -19,7 +19,7 @@ export function Media() {
                     <h2 className="text-4xl font-bold text-gray-900 mb-8 text-center">About Gubbu</h2>
                     <div className="prose prose-lg max-w-none text-gray-700">
                         <p className="text-xl mb-6 leading-relaxed">
-                            Gubbu is an intelligent travel companion designed to help modern travelers navigate the complexities of trip planning and decision-making. Named after a real-life bond, Gubbu represents the kind of guide you'd want by your side—curious, friendly, and always ready to explore.
+                            Gubbu is the Westley Labs AI assistant designed to help modern travelers navigate the complexities of trip planning and decision-making. Named after a real-life bond, Gubbu represents the kind of guide you'd want by your side—curious, friendly, and always ready to explore.
                         </p>
                         <p className="text-xl leading-relaxed">
                             We operate as a Decision-as-a-Service (DaaS) platform, combining technology, content, and intelligent systems to guide travel and modern lifestyle decisions. Gubbu brings together digital bookings, financial tools, wellness considerations, and sustainability choices into one cohesive platform. We use intelligent systems to understand what you're trying to decide, surface relevant guides and experiences, and adapt recommendations to different needs and styles—all while focusing on decision clarity over one-size-fits-all answers.
@@ -166,10 +166,10 @@ export function Media() {
                                 For press inquiries, partnership opportunities, or media requests, please contact us at:
                             </p>
                             <a
-                                href="mailto:hello@gubbu.io"
+                                href="mailto:hello@westleylabs.com"
                                 className="inline-flex items-center text-3xl font-bold text-primary-600 hover:text-primary-700 transition-colors"
                             >
-                                hello@gubbu.io
+                                hello@westleylabs.com
                                 <ExternalLink className="h-6 w-6 ml-2" />
                             </a>
                         </div>
@@ -179,12 +179,12 @@ export function Media() {
                                 <div>
                                     <h3 className="font-bold text-gray-900 mb-2">Website</h3>
                                     <a
-                                        href="https://gubbu.io"
+                                        href="https://gubbu.westleylabs.com"
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         className="text-primary-600 hover:text-primary-700"
                                     >
-                                        gubbu.io
+                                        gubbu.westleylabs.com
                                     </a>
                                 </div>
                                 <div>

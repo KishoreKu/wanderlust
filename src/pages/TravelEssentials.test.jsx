@@ -27,7 +27,7 @@ test('each link opens a distinct US product via the affiliate API', () => {
   expect(links).toHaveLength(20);
   const asins = links.map(link => {
     const url = new URL(link.href);
-    expect(url.origin + url.pathname).toBe('https://api.gubbu.io/go/amazon');
+    expect(url.origin + url.pathname).toBe('https://gubbu-api.westleylabs.com/go/amazon');
     expect(url.searchParams.get('market')).toBe('US');
     expect(url.searchParams.get('source')).toBe('travel-essentials');
     expect(link.rel).toContain('sponsored');

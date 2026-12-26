@@ -17,15 +17,29 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v3
         with:
-          node-version: 20
+          node-version: 22
           cache: 'npm'
+
+      - name: Check production account settings
+        env:
+          CLIENT: ${{ vars.VITE_ENTRA_CLIENT_ID }}
+          AUTHORITY: ${{ vars.VITE_ENTRA_AUTHORITY }}
+          SCOPE: ${{ vars.VITE_ENTRA_API_SCOPE }}
+          PHOTOS: ${{ vars.VITE_PHOTOS_URL }}
+        run: test -n "$CLIENT" && test -n "$AUTHORITY" && test -n "$SCOPE" && test -n "$PHOTOS"
 
       - name: Install dependencies
         run: npm ci
 
       - name: Build Frontend
         env:
-          VITE_MAPBOX_ACCESS_TOKEN: ${{ secrets.VITE_MAPBOX_ACCESS_TOKEN }}
+          VITE_PHOTOS_URL: ${{ vars.VITE_PHOTOS_URL }}
+          VITE_MAIN_ORIGIN: https://gubbu.westleylabs.com
+          VITE_TRAVEL_ORIGIN: ${{ vars.VITE_TRAVEL_ORIGIN }}
+          VITE_ENTRA_CLIENT_ID: ${{ vars.VITE_ENTRA_CLIENT_ID }}
+          VITE_ENTRA_AUTHORITY: ${{ vars.VITE_ENTRA_AUTHORITY }}
+          VITE_ENTRA_API_SCOPE: ${{ vars.VITE_ENTRA_API_SCOPE }}
+          VITE_API_BASE_URL: https://gubbu-api.westleylabs.com
         run: npm run build
 
       - name: Deploy to Azure Static Web Apps

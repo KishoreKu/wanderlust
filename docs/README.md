@@ -1,6 +1,8 @@
-# 📚 Gubbu Travel Blog - Documentation
+# 📚 Westley Labs Travel - Documentation
 
-This folder contains all documentation, guides, and reference materials for the Gubbu travel blog project.
+[Westley Labs product roadmap and production plan](deployment/Gubbu-Production-Plan.md#product-roadmap)
+
+This folder contains all documentation, guides, and reference materials for the Westley Labs Travel project.
 
 ## 📁 Folder Structure
 

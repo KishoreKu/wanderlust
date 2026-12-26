@@ -1,7 +1,7 @@
 ---
 id: best-time-visit-europe
 title: "Best Time to Visit European Cities"
-author: "Gubbu Team"
+author: "Westley Labs Team"
 date: "2024-12-10"
 category: "Planning"
 readTime: "10 min read"
@@ -53,8 +53,8 @@ Longest days, warmest weather (though still bring a jacket!), parks in bloom, ou
 <aside class="packing-picks">
   <h3>Packing for London and the continent</h3>
   <p class="packing-disclosure">As an Amazon Associate, Gubbu earns from qualifying purchases.</p>
-  <p>If your route includes London and Paris, check the plug types for both stops. Match each charger’s voltage rating separately because an adapter only changes the plug connection. <a href="https://api.gubbu.io/go/amazon?asin=B078S3M2NX&amp;market=US&amp;source=best-time-visit-europe" target="_blank" rel="sponsored nofollow noopener">EPICKA universal travel adapter on Amazon</a> (paid link)</p>
-  <p>For a summer trip with long daylight hours, a sleep mask is useful when your room has thin curtains. The contoured shape leaves space around your eyes. <a href="https://api.gubbu.io/go/amazon?asin=B07KC5DWCC&amp;market=US&amp;source=best-time-visit-europe" target="_blank" rel="sponsored nofollow noopener">MZOO contoured sleep mask on Amazon</a> (paid link)</p>
+  <p>If your route includes London and Paris, check the plug types for both stops. Match each charger’s voltage rating separately because an adapter only changes the plug connection. <a href="https://gubbu-api.westleylabs.com/go/amazon?asin=B078S3M2NX&amp;market=US&amp;source=best-time-visit-europe" target="_blank" rel="sponsored nofollow noopener">EPICKA universal travel adapter on Amazon</a> (paid link)</p>
+  <p>For a summer trip with long daylight hours, a sleep mask is useful when your room has thin curtains. The contoured shape leaves space around your eyes. <a href="https://gubbu-api.westleylabs.com/go/amazon?asin=B07KC5DWCC&amp;market=US&amp;source=best-time-visit-europe" target="_blank" rel="sponsored nofollow noopener">MZOO contoured sleep mask on Amazon</a> (paid link)</p>
   <a href="/travel-essentials">Open the full packing checklist</a>
 </aside>
 
@@ -89,7 +89,7 @@ No matter when you visit, Europe offers incredible experiences year-round. Choos
 <div class="bg-gradient-to-r from-primary-50 to-primary-100 rounded-xl p-8 mb-6">
   <h3 class="text-2xl font-bold mb-4">🇪🇺 Plan Your European Adventure</h3>
   <p class="text-gray-700 mb-6">Find the perfect time to visit Europe based on your preferences. Search for flights and hotels now!</p>
-  <a href="https://gubbu-api.proudwater-f3417084.eastus2.azurecontainerapps.io/go/flights" target="_blank" rel="nofollow noopener" class="inline-block bg-primary-600 text-white px-6 py-3 rounded-lg hover:bg-primary-700 transition-colors">
+  <a href="https://gubbu-api.westleylabs.com/go/flights" target="_blank" rel="nofollow noopener" class="inline-block bg-primary-600 text-white px-6 py-3 rounded-lg hover:bg-primary-700 transition-colors">
     👉 Search Flights & Hotels
   </a>
 </div>

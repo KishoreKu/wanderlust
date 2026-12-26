@@ -4,17 +4,14 @@ const path = require("path");
 const contentDir = path.join(process.cwd(), "src", "content");
 
 const allowedCanonical = [
-  /^https?:\/\/api\.gubbu\.io\/go\//i,
-  /^https?:\/\/gubbu\.io\/go\//i,
-  /^https?:\/\/gubbu-api-612568200950\.us-central1\.run\.app\/go\//i,
-  /^https?:\/\/gubbu-api\.proudwater-f3417084\.eastus2\.azurecontainerapps\.io\/go\//i,
+  /^https:\/\/gubbu-api\.westleylabs\.com\/go\//i,
 ];
 
 // Add exceptions for approved non-commercial references.
 const allowedExternal = [];
 
 const disallowedInternalCta =
-  /^https?:\/\/gubbu\.io\/(flights|hotels|activities|klook)(\/|$)/i;
+  /^https?:\/\/(?:gubbu|travel)\.westleylabs\.com\/(flights|hotels|activities|klook)(\/|$)/i;
 
 const affiliateParam = /(affid=|affiliate|utm_source=affiliate|ref=|tag=)/i;
 
@@ -26,7 +23,7 @@ const isAllowedExternal = (url) =>
   allowedExternal.some((rule) =>
     rule instanceof RegExp ? rule.test(url) : url.startsWith(rule)
   );
-const isInternal = (url) => /^https?:\/\/(api\.)?gubbu\.io(\/|$)/i.test(url);
+const isInternal = (url) => /^https?:\/\/(?:gubbu|travel|gubbu-api)\.westleylabs\.com(\/|$)/i.test(url);
 
 const checkUrl = (url) => {
   if (isCanonical(url)) return null;

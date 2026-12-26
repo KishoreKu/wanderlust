@@ -1,7 +1,7 @@
 ---
 id: solo-travel-safety-guide
 title: "Solo Travel Safety Guide"
-author: "Gubbu Team"
+author: "Westley Labs Team"
 date: "2024-12-08"
 category: "Safety"
 readTime: "7 min read"
@@ -83,8 +83,8 @@ Book verified, reviewed properties. Read recent reviews from solo travelers.
 <aside class="packing-picks">
   <h3>Keep your phone and bag accounted for</h3>
   <p class="packing-disclosure">As an Amazon Associate, Gubbu earns from qualifying purchases.</p>
-  <p>If you rely on your phone for maps and check-ins, keep a charger in your day bag where you can reach it. This one has a built-in USB-C cable. <a href="https://api.gubbu.io/go/amazon?asin=B0C9CJKCH3&amp;market=US&amp;source=solo-travel-safety-guide" target="_blank" rel="sponsored nofollow noopener">Anker Nano 10,000 mAh power bank on Amazon</a> (paid link)</p>
-  <p>Checking a suitcase? If you use Apple’s Find My app, pair a tracker before departure and tuck it inside a zipped pocket. <a href="https://api.gubbu.io/go/amazon?asin=B0GJTFXNRX&amp;market=US&amp;source=solo-travel-safety-guide" target="_blank" rel="sponsored nofollow noopener">Apple AirTag, 2nd generation on Amazon</a> (paid link)</p>
+  <p>If you rely on your phone for maps and check-ins, keep a charger in your day bag where you can reach it. This one has a built-in USB-C cable. <a href="https://gubbu-api.westleylabs.com/go/amazon?asin=B0C9CJKCH3&amp;market=US&amp;source=solo-travel-safety-guide" target="_blank" rel="sponsored nofollow noopener">Anker Nano 10,000 mAh power bank on Amazon</a> (paid link)</p>
+  <p>Checking a suitcase? If you use Apple’s Find My app, pair a tracker before departure and tuck it inside a zipped pocket. <a href="https://gubbu-api.westleylabs.com/go/amazon?asin=B0GJTFXNRX&amp;market=US&amp;source=solo-travel-safety-guide" target="_blank" rel="sponsored nofollow noopener">Apple AirTag, 2nd generation on Amazon</a> (paid link)</p>
   <a href="/travel-essentials">Open the full packing checklist</a>
 </aside>
 
@@ -125,7 +125,7 @@ Don't let fear hold you back from amazing experiences, but do take sensible prec
 <div class="bg-gradient-to-r from-primary-50 to-primary-100 rounded-xl p-8 mb-6">
   <h3 class="text-2xl font-bold mb-4">🌍 Ready for Your Solo Adventure?</h3>
   <p class="text-gray-700 mb-6">Plan your safe and exciting solo journey with confidence. Find the best flights and accommodations for your next adventure!</p>
-  <a href="https://gubbu-api.proudwater-f3417084.eastus2.azurecontainerapps.io/go/flights" target="_blank" rel="nofollow noopener" class="inline-block bg-primary-600 text-white px-6 py-3 rounded-lg hover:bg-primary-700 transition-colors">
+  <a href="https://gubbu-api.westleylabs.com/go/flights" target="_blank" rel="nofollow noopener" class="inline-block bg-primary-600 text-white px-6 py-3 rounded-lg hover:bg-primary-700 transition-colors">
     👉 Search Flights & Hotels
   </a>
 </div>

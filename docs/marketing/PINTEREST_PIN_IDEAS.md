@@ -237,7 +237,7 @@ Find your perfect beach getaway! 👉
 │   HEADLINE TEXT     │
 │                     │
 │   [Gubbu logo]      │
-│   gubbu.io          │
+│   travel.westleylabs.com          │
 └─────────────────────┘
 ```
 
@@ -252,7 +252,7 @@ Find your perfect beach getaway! 👉
 │  3. [Icon] Item     │
 │  ...                │
 │                     │
-│  [Gubbu]  gubbu.io  │
+│  [Gubbu]  travel.westleylabs.com  │
 └─────────────────────┘
 ```
 
@@ -265,7 +265,7 @@ Find your perfect beach getaway! 👉
 ├─────────────────────┤
 │  HEADLINE TEXT      │
 │  Subtitle text      │
-│  [Gubbu]  gubbu.io  │
+│  [Gubbu]  travel.westleylabs.com  │
 └─────────────────────┘
 ```
 
@@ -290,7 +290,7 @@ Find your perfect beach getaway! 👉
 4. **Add Branding:**
    - Upload Gubbu logo
    - Place in corner (100x100px)
-   - Add "gubbu.io" at bottom
+   - Add "travel.westleylabs.com" at bottom
 
 5. **Save as Template:**
    - Save as "Gubbu Pin Template 1"
@@ -373,7 +373,7 @@ Find your perfect beach getaway! 👉
 
 **Next Step:** Open Canva and create your first 5 pins today! 🎨
 
-Use the templates above and start driving traffic to gubbu.io!
+Use the templates above and start driving traffic to travel.westleylabs.com!
 
 ---
 

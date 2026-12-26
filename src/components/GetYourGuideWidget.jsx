@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { appendPartnerScript } from '../utils/partnerScripts';
 
 /**
  * GetYourGuide Widget Component
@@ -17,11 +18,10 @@ export function GetYourGuideWidget({
     className = ''
 }) {
     useEffect(() => {
-        // Trigger widget initialization after component mounts
-        if (window.GetYourGuide) {
-            window.GetYourGuide.Widget.init();
-        }
-    }, [location]);
+        const initialize = () => window.GetYourGuide?.Widget?.init();
+        return appendPartnerScript(document.head,
+            'https://widget.getyourguide.com/dist/pa.umd.production.min.js', { gygPartnerId: 'NEGURHX' }, initialize);
+    }, [location, limit, widget]);
 
     return (
         <div className={`getyourguide-widget-container ${className}`}>

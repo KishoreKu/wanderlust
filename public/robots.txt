@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://gubbu.io/sitemap.xml
+Sitemap: https://travel.westleylabs.com/sitemap.xml

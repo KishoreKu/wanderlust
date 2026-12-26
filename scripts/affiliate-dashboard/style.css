@@ -1,0 +1,38 @@
+* { box-sizing: border-box }
+body { background: #f2f6fb; color: #162c4c; font: 16px/1.5 system-ui, sans-serif; margin: 0 }
+main { max-width: 1120px; margin: auto; padding: 30px 4% }
+header, .top, .axis, form { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px }
+header { border-bottom: 1px solid #cbd7e5; padding-bottom: 18px }
+strong, a { color: #2053b6 }
+h1 { font-size: clamp(30px,4vw,44px); letter-spacing: -0.04em; margin: 0 }
+.top { margin: 32px 0 }
+form { align-items: end; justify-content: flex-start }
+select, button { display:block; font: 500 15px system-ui; max-width: min(230px,89vw); margin-top: 4px; color: inherit; border-radius: 8px; background: white; border: 1px solid #b1bfd2; padding: 0 10px; height: 44px }
+button { color: white; background: #2053b6; cursor: pointer; padding-inline: 20px; border: none }
+.metrics, .tables { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px }
+.tables { grid-template-columns: repeat(2,minmax(0,1fr)) }
+.metrics div, section { background: white; border: 1px solid #dae3ef; border-radius: 12px; padding: 22px }
+section { margin-top: 18px }
+b { display: block; font-size: clamp(28px,4vw,44px); letter-spacing: -.04em }
+.green { color: #00705a }
+.red { color: #b53d25 }
+h2 { margin: 0; font-size: 21px }
+p, small, label, header span, th, footer, .axis { color: #526480; font-size: 14px }
+.chart { display: flex; height: 155px; border-bottom: 1px solid #bfcee1; gap: 1%; position: relative; background: repeating-linear-gradient(#edf1f6 0 1px, transparent 1px 25%) }
+.chart div { flex: 1; display: flex; justify-content: flex-end; flex-direction: column }
+.chart div:is(:hover,:focus)::after { content: attr(data-label); position: absolute; top: 0; left: 0; background: #162c4c; color: white; font-size: 13px; padding: 5px 10px; border-radius: 6px; pointer-events: none }
+i { background: #e36749 }
+i + i { background: #07836b }
+.axis { margin-top: 8px }
+p:last-child { margin-bottom: 0 }
+table { width: 100%; border-collapse: collapse; font-size: 15px }
+th, td { text-align: right; padding: 12px 5px; border-bottom: 1px solid #e0e8f2; font-variant-numeric: tabular-nums }
+th:first-child, td:first-child { text-align: left; overflow-wrap: anywhere }
+small { display: block }
+footer { margin-top: 24px }
+@media(max-width:740px) {
+  .tables { display: block }
+  .metrics { gap: 5px }
+  .metrics div { font-size: 13px; padding: 10px; display: flex; flex-direction: column; justify-content: space-between }
+  section { padding: 14px }
+}

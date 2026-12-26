@@ -19,7 +19,7 @@ export function BlogPost() {
   useEffect(() => {
     if (post) {
       // 1. Update page title (CRITICAL for SEO and Analytics)
-      document.title = `${post.title} | Gubbu`;
+      document.title = `${post.title} | Westley Labs Travel`;
 
       // 2. Update meta description
       let metaDescription = document.querySelector('meta[name="description"]');
@@ -43,7 +43,7 @@ export function BlogPost() {
         canonical.rel = 'canonical';
         document.head.appendChild(canonical);
       }
-      canonical.href = `https://gubbu.io/blog/${id}`;
+      canonical.href = `https://travel.westleylabs.com/blog/${id}`;
 
       // Helper function to create or update meta tags
       const updateMetaTag = (attribute, attributeValue, content) => {
@@ -60,11 +60,11 @@ export function BlogPost() {
       updateMetaTag('property', 'og:type', 'article');
       updateMetaTag('property', 'og:title', post.title);
       updateMetaTag('property', 'og:description', description);
-      updateMetaTag('property', 'og:url', `https://gubbu.io/blog/${id}`);
+      updateMetaTag('property', 'og:url', `https://travel.westleylabs.com/blog/${id}`);
       updateMetaTag('property', 'og:image', post.image);
       updateMetaTag('property', 'og:image:width', '1200');
       updateMetaTag('property', 'og:image:height', '630');
-      updateMetaTag('property', 'og:site_name', 'Gubbu');
+      updateMetaTag('property', 'og:site_name', 'Westley Labs Travel');
       updateMetaTag('property', 'article:published_time', post.date);
       updateMetaTag('property', 'article:author', post.author);
       updateMetaTag('property', 'article:section', post.category);

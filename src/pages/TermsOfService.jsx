@@ -20,7 +20,7 @@ export function TermsOfService() {
                     <div className="bg-white rounded-xl shadow-lg p-8 md:p-12">
                         <div className="prose prose-lg max-w-none">
                             <p className="text-gray-700 mb-8">
-                                By using Gubbu.io, you agree to the following:
+                                By using Westley Labs, you agree to the following:
                             </p>
 
                             <ul className="list-disc ml-6 space-y-3 text-gray-700 mb-8">

@@ -59,8 +59,8 @@ RAKUTEN_SEARCH_BASE = os.getenv("RAKUTEN_SEARCH_BASE", "")
 print(f"🔧 Environment Check:")
 print(f"  TP_HOTELS_BASE: {TP_HOTELS_BASE or '(not set)'}")
 
-API_BASE_URL = os.getenv("API_BASE_URL", "https://api.gubbu.io")
-APP_BASE_URL = os.getenv("APP_BASE_URL", "https://gubbu.io")
+API_BASE_URL = os.getenv("API_BASE_URL", "https://gubbu-api.westleylabs.com")
+APP_BASE_URL = os.getenv("APP_BASE_URL", "https://gubbu.westleylabs.com")
 
 # RAG Configuration
 RAG_SIMILARITY_THRESHOLD = 0.7
@@ -74,8 +74,8 @@ if GOOGLE_API_KEY:
 # Allowed origins for CORS
 allowed_origins_env = os.getenv("ALLOWED_ORIGINS", "")
 ALLOWED_ORIGINS = [
-    "https://gubbu.io",
-    "https://www.gubbu.io",
+    "https://gubbu.westleylabs.com",
+    "https://travel.westleylabs.com",
     "http://localhost:3000",
     "http://localhost:5173",
     "https://blue-grass-060e9570f.7.azurestaticapps.net",
@@ -97,7 +97,7 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=ALLOWED_ORIGINS,
-    allow_origin_regex=r"https://.*\.azurestaticapps\.net|https://.*\.gubbu\.io",
+    allow_origin_regex=r"https://.*\.azurestaticapps\.net",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -552,16 +552,16 @@ async def chat(request: ChatRequest):
     # Build system messages (same as Node.js version)
     rules_message = {
         "role": "system",
-        "content": f"""You are Gubbu.io's AI Travel & Experiences Assistant.
+        "content": f"""You are Gubbu, the AI assistant from Westley Labs.
 
 BOOKING:
-- Always say: "search and book via our booking partners through Gubbu.io" (never "book directly with us").
+- Always say: "search and book via our booking partners through Westley Labs" (never "book directly with us").
 - Use these tracking links when possible (prefer prefilled links when details exist):
-  Flights: {APP_BASE_URL}/go/flights
-  Hotels: {APP_BASE_URL}/go/hotels
-  Activities/Events: {APP_BASE_URL}/go/activities
-  Products (Amazon): {APP_BASE_URL}/go/amazon
-  Products (Rakuten): {APP_BASE_URL}/go/rakuten
+  Flights: {API_BASE_URL}/go/flights
+  Hotels: {API_BASE_URL}/go/hotels
+  Activities/Events: {API_BASE_URL}/go/activities
+  Products (Amazon): {API_BASE_URL}/go/amazon
+  Products (Rakuten): {API_BASE_URL}/go/rakuten
 
 PLATFORM RULES:
 - Do not send users to external platforms by name or provide outbound links. Always use Gubbu links only.
@@ -577,7 +577,7 @@ HOTELS (IMPORTANT):
 - If user provides only a state (e.g., "New Jersey"), ask for the city (Edison, Jersey City, Newark, etc.) before generating the hotels link.
 
 HOTEL RESPONSE FORMAT:
-1) Say: "You can search and book via our booking partners through Gubbu.io."
+1) Say: "You can search and book via our booking partners through Westley Labs."
 2) Provide a clickable Markdown link to /go/hotels with city/country (and adults if known).
 3) Then say:
    - "On the partner page, select the dates you mentioned to see available options."
@@ -653,13 +653,13 @@ HOTEL_ALLOWED_PARAMS = {"city", "country", "adults", "src"}
 
 def _build_travel_rules_text() -> str:
     return f"""BOOKING & TRAVEL RULES:
-- Always say: "search and book via our booking partners through Gubbu.io" (never "book directly with us").
+- Always say: "search and book via our booking partners through Westley Labs" (never "book directly with us").
 - Use these tracking links when relevant (prefer prefilled links when details exist):
-  Flights: {APP_BASE_URL}/go/flights
-  Hotels: {APP_BASE_URL}/go/hotels
-  Activities/Events: {APP_BASE_URL}/go/activities
-  Products (Amazon): {APP_BASE_URL}/go/amazon
-  Products (Rakuten): {APP_BASE_URL}/go/rakuten
+  Flights: {API_BASE_URL}/go/flights
+  Hotels: {API_BASE_URL}/go/hotels
+  Activities/Events: {API_BASE_URL}/go/activities
+  Products (Amazon): {API_BASE_URL}/go/amazon
+  Products (Rakuten): {API_BASE_URL}/go/rakuten
 - Do not send users to external platforms by name or provide outbound links. Always use Gubbu links only.
 - Do not mention partner brand names. Only use Gubbu links.
 
@@ -698,7 +698,7 @@ def extract_safe_actions(answer: str) -> List[Dict[str, Any]]:
         host = parsed.netloc.lower()
         path = parsed.path or ""
 
-        is_gubbu = (not host) or (host == app_host) or host.endswith("gubbu.io")
+        is_gubbu = (not host) or (host == app_host) or host in {"gubbu.westleylabs.com", "travel.westleylabs.com", "gubbu-api.westleylabs.com"}
         if not is_gubbu:
             continue
 

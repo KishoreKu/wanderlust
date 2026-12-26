@@ -148,8 +148,8 @@ Southeast Asia is incredibly well-connected with budget airlines.
 <aside class="packing-picks">
   <h3>Packing between island stops</h3>
   <p class="packing-disclosure">As an Amazon Associate, Gubbu earns from qualifying purchases.</p>
-  <p>If your swimsuit is still damp when the ferry leaves, zip it into a wet bag and hang it up as soon as you reach your next room. <a href="https://api.gubbu.io/go/amazon?asin=B096L4KVF9&amp;market=US&amp;source=southeast-asia-hidden-gems" target="_blank" rel="sponsored nofollow noopener">Bumkins reusable zippered wet bag on Amazon</a> (paid link)</p>
-  <p>Keep a dry change of clothes and a light layer for temple visits in their own cube at the top of your backpack. <a href="https://api.gubbu.io/go/amazon?asin=B014VBGMX2&amp;market=US&amp;source=southeast-asia-hidden-gems" target="_blank" rel="sponsored nofollow noopener">Amazon Essentials small packing cubes, 4-piece set on Amazon</a> (paid link)</p>
+  <p>If your swimsuit is still damp when the ferry leaves, zip it into a wet bag and hang it up as soon as you reach your next room. <a href="https://gubbu-api.westleylabs.com/go/amazon?asin=B096L4KVF9&amp;market=US&amp;source=southeast-asia-hidden-gems" target="_blank" rel="sponsored nofollow noopener">Bumkins reusable zippered wet bag on Amazon</a> (paid link)</p>
+  <p>Keep a dry change of clothes and a light layer for temple visits in their own cube at the top of your backpack. <a href="https://gubbu-api.westleylabs.com/go/amazon?asin=B014VBGMX2&amp;market=US&amp;source=southeast-asia-hidden-gems" target="_blank" rel="sponsored nofollow noopener">Amazon Essentials small packing cubes, 4-piece set on Amazon</a> (paid link)</p>
   <a href="/travel-essentials">Open the full packing checklist</a>
 </aside>
 
@@ -188,7 +188,7 @@ Whether you're a budget backpacker or a luxury traveler, these hidden gems have 
 <div class="bg-gradient-to-r from-primary-50 to-primary-100 rounded-xl p-8 mb-6">
   <h3 class="text-2xl font-bold mb-4">🌏 Ready to Explore Southeast Asia?</h3>
   <p class="text-gray-700 mb-6">Discover hidden gems and authentic experiences across Southeast Asia. Find the best flights and hotels for your adventure!</p>
-  <a href="https://gubbu-api.proudwater-f3417084.eastus2.azurecontainerapps.io/go/flights" target="_blank" rel="nofollow noopener" class="inline-block bg-primary-600 text-white px-6 py-3 rounded-lg hover:bg-primary-700 transition-colors">
+  <a href="https://gubbu-api.westleylabs.com/go/flights" target="_blank" rel="nofollow noopener" class="inline-block bg-primary-600 text-white px-6 py-3 rounded-lg hover:bg-primary-700 transition-colors">
     👉 Search Flights & Hotels
   </a>
 </div>

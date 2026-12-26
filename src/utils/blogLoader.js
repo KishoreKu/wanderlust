@@ -181,7 +181,7 @@ export function getAllBlogPosts() {
             category: frontmatter.category || 'Uncategorized',
             readTime: frontmatter.readTime || calculateReadTime(markdownContent),
             featured: frontmatter.featured || false,
-            author: frontmatter.author || 'Gubbu Team',
+            author: frontmatter.author || 'Westley Labs Team',
             tags: frontmatter.tags || [],
         };
 
@@ -213,7 +213,7 @@ export function getBlogPost(id) {
     return {
         id,
         title: frontmatter.title || 'Untitled',
-        author: frontmatter.author || 'Gubbu Team',
+        author: frontmatter.author || 'Westley Labs Team',
         date: formatDate(frontmatter.date),
         readTime: frontmatter.readTime || calculateReadTime(markdownContent),
         category: frontmatter.category || 'Uncategorized',

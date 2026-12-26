@@ -24,8 +24,8 @@ export function NewsletterSignup({ variant = 'default' }) {
         setSubscribeStatus('loading');
 
         try {
-            // Send to Mailchimp via PHP backend
-            const response = await fetch('/api/subscribe.php', {
+            const base = import.meta.env.VITE_API_BASE_URL || (import.meta.env.DEV ? '/api-proxy' : 'https://gubbu-api.westleylabs.com');
+            const response = await fetch(base + '/subscribe', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -76,7 +76,7 @@ export function NewsletterSignup({ variant = 'default' }) {
                     </Button>
                     {subscribeStatus === 'success' && (
                         <p className="text-green-400 font-medium text-sm">
-                            🎉 Thanks for subscribing!
+                            Check your email to confirm your subscription.
                         </p>
                     )}
                     {subscribeStatus === 'error' && (
@@ -113,7 +113,7 @@ export function NewsletterSignup({ variant = 'default' }) {
                     </div>
                     {subscribeStatus === 'success' && (
                         <p className="mt-4 text-green-600 font-medium">
-                            🎉 Thanks for subscribing! You're now part of our travel community.
+                            Check your email to confirm your subscription.
                         </p>
                     )}
                     {subscribeStatus === 'error' && (

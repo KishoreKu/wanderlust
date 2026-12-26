@@ -1,7 +1,7 @@
 ---
 id: budget-travel-tips-2024
 title: "Budget Travel Tips for 2025"
-author: "Gubbu Team"
+author: "Westley Labs Team"
 date: "2024-12-12"
 category: "Tips"
 readTime: "6 min read"
@@ -26,8 +26,8 @@ Flights are often the biggest expense, but there are many ways to save:
 <aside class="packing-picks">
   <h3>Check your bag before you pay for extras</h3>
   <p class="packing-disclosure">As an Amazon Associate, Gubbu earns from qualifying purchases.</p>
-  <p>Compare the weight of your packed bag with the allowance on your ticket. A small scale comes in handy on the return trip if you’ve bought souvenirs. <a href="https://api.gubbu.io/go/amazon?asin=B00NW62PCA&amp;market=US&amp;source=budget-travel-tips-2024" target="_blank" rel="sponsored nofollow noopener">Etekcity digital luggage scale on Amazon</a> (paid link)</p>
-  <p>Trying to travel with one carry-on? Pack clothes by type so you can spot duplicates and leave them at home. Cubes help organize a bag without changing the weight limit. <a href="https://api.gubbu.io/go/amazon?asin=B014VBGMX2&amp;market=US&amp;source=budget-travel-tips-2024" target="_blank" rel="sponsored nofollow noopener">Amazon Essentials small packing cubes, 4-piece set on Amazon</a> (paid link)</p>
+  <p>Compare the weight of your packed bag with the allowance on your ticket. A small scale comes in handy on the return trip if you’ve bought souvenirs. <a href="https://gubbu-api.westleylabs.com/go/amazon?asin=B00NW62PCA&amp;market=US&amp;source=budget-travel-tips-2024" target="_blank" rel="sponsored nofollow noopener">Etekcity digital luggage scale on Amazon</a> (paid link)</p>
+  <p>Trying to travel with one carry-on? Pack clothes by type so you can spot duplicates and leave them at home. Cubes help organize a bag without changing the weight limit. <a href="https://gubbu-api.westleylabs.com/go/amazon?asin=B014VBGMX2&amp;market=US&amp;source=budget-travel-tips-2024" target="_blank" rel="sponsored nofollow noopener">Amazon Essentials small packing cubes, 4-piece set on Amazon</a> (paid link)</p>
   <a href="/travel-essentials">Open the full packing checklist</a>
 </aside>
 
@@ -78,7 +78,7 @@ Compare prices across all major booking platforms to find the best deals.
 <div class="bg-gradient-to-r from-primary-50 to-primary-100 rounded-xl p-8 mb-6">
   <h3 class="text-2xl font-bold mb-4">💰 Start Your Budget Adventure</h3>
   <p class="text-gray-700 mb-6">With these budget travel tips, you can explore the world without emptying your wallet. Find affordable flights and accommodations now!</p>
-  <a href="https://gubbu-api.proudwater-f3417084.eastus2.azurecontainerapps.io/go/flights" target="_blank" rel="nofollow noopener" class="inline-block bg-primary-600 text-white px-6 py-3 rounded-lg hover:bg-primary-700 transition-colors">
+  <a href="https://gubbu-api.westleylabs.com/go/flights" target="_blank" rel="nofollow noopener" class="inline-block bg-primary-600 text-white px-6 py-3 rounded-lg hover:bg-primary-700 transition-colors">
     👉 Search Budget Flights
   </a>
 </div>

@@ -1,7 +1,7 @@
 ---
 id: dubai-desert-safari-guide
 title: "🏜️ Top 10 Dubai Desert Safari Adventures: Complete Guide with Prices & Reviews"
-author: "Gubbu Team"
+author: "Westley Labs Team"
 date: "2026-01-04"
 category: "Destinations"
 readTime: "10 min read"
@@ -89,7 +89,7 @@ The red dunes of Dubai are higher and more dramatic than the regular desert – 
 <div class="bg-gradient-to-r from-primary-50 to-primary-100 rounded-xl p-8 mb-8">
   <h3 class="text-2xl font-bold mb-4">🎯 Ready to Book Your Desert Safari?</h3>
   <p class="text-gray-700 mb-6">Choose from budget-friendly $27 adventures to premium $91 experiences. All safaris include hotel pickup, skip-the-line access, and verified reviews from thousands of travelers.</p>
-  <a href="https://gubbu-api.proudwater-f3417084.eastus2.azurecontainerapps.io/go/activities" target="_blank" rel="nofollow noopener" class="inline-block bg-primary-600 text-white px-6 py-3 rounded-lg hover:bg-primary-700 transition-colors">
+  <a href="https://gubbu-api.westleylabs.com/go/activities" target="_blank" rel="nofollow noopener" class="inline-block bg-primary-600 text-white px-6 py-3 rounded-lg hover:bg-primary-700 transition-colors">
     👉 Browse All Dubai Desert Safaris
   </a>
 </div>
@@ -268,7 +268,7 @@ At just $27, you get 4x more quad biking time than tours costing the same price.
 <div class="bg-primary-50 rounded-lg p-6 mb-8">
   <h3 class="text-xl font-bold mb-3">🎯 Compare All Dubai Desert Safaris</h3>
   <p class="mb-4">From $27 budget adventures to $91 premium experiences – find the perfect desert safari for your style and budget. All tours include hotel pickup and verified reviews.</p>
-  <a href="https://gubbu-api.proudwater-f3417084.eastus2.azurecontainerapps.io/go/activities" target="_blank" rel="nofollow noopener" class="inline-block bg-primary-600 text-white px-6 py-3 rounded-lg hover:bg-primary-700 transition-colors">
+  <a href="https://gubbu-api.westleylabs.com/go/activities" target="_blank" rel="nofollow noopener" class="inline-block bg-primary-600 text-white px-6 py-3 rounded-lg hover:bg-primary-700 transition-colors">
     👉 View All Desert Safari Options
   </a>
 </div>
@@ -396,8 +396,8 @@ Most tours offer free cancellation up to 24 hours before. Always verify before b
 <aside class="packing-picks">
   <h3>From the dunes back to your hotel</h3>
   <p class="packing-disclosure">As an Amazon Associate, Gubbu earns from qualifying purchases.</p>
-  <p>After sandboarding, shake out your clothes and put them in a separate bag before packing them alongside clean outfits. <a href="https://api.gubbu.io/go/amazon?asin=B0C9MP1X51&amp;market=US&amp;source=dubai-desert-safari-guide" target="_blank" rel="sponsored nofollow noopener">Isink travel laundry bags, 2-pack on Amazon</a> (paid link)</p>
-  <p>Keep sunscreen and wipes together in a clear pouch so you can find them at a stop without emptying your backpack in the sand. <a href="https://api.gubbu.io/go/amazon?asin=B09DL6GN7J&amp;market=US&amp;source=dubai-desert-safari-guide" target="_blank" rel="sponsored nofollow noopener">Ogato clear toiletry bags, 3-pack on Amazon</a> (paid link)</p>
+  <p>After sandboarding, shake out your clothes and put them in a separate bag before packing them alongside clean outfits. <a href="https://gubbu-api.westleylabs.com/go/amazon?asin=B0C9MP1X51&amp;market=US&amp;source=dubai-desert-safari-guide" target="_blank" rel="sponsored nofollow noopener">Isink travel laundry bags, 2-pack on Amazon</a> (paid link)</p>
+  <p>Keep sunscreen and wipes together in a clear pouch so you can find them at a stop without emptying your backpack in the sand. <a href="https://gubbu-api.westleylabs.com/go/amazon?asin=B09DL6GN7J&amp;market=US&amp;source=dubai-desert-safari-guide" target="_blank" rel="sponsored nofollow noopener">Ogato clear toiletry bags, 3-pack on Amazon</a> (paid link)</p>
   <a href="/travel-essentials">Open the full packing checklist</a>
 </aside>
 
@@ -553,7 +553,7 @@ Most tours offer free cancellation up to 24 hours before. Always verify before b
 <div class="bg-gradient-to-r from-primary-50 to-primary-100 rounded-xl p-8 mb-6">
   <h3 class="text-2xl font-bold mb-4">🎯 Ready for Your Desert Adventure?</h3>
   <p class="text-gray-700 mb-6">From $27 budget safaris to $91 premium experiences, there's a perfect desert adventure for every traveler. All tours include hotel pickup, safety equipment, and verified reviews from thousands of happy adventurers.</p>
-  <a href="https://gubbu-api.proudwater-f3417084.eastus2.azurecontainerapps.io/go/activities" target="_blank" rel="nofollow noopener" class="inline-block bg-primary-600 text-white px-6 py-3 rounded-lg hover:bg-primary-700 transition-colors">
+  <a href="https://gubbu-api.westleylabs.com/go/activities" target="_blank" rel="nofollow noopener" class="inline-block bg-primary-600 text-white px-6 py-3 rounded-lg hover:bg-primary-700 transition-colors">
     👉 Book Your Dubai Desert Safari Now
   </a>
 </div>

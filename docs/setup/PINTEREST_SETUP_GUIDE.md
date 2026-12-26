@@ -55,7 +55,7 @@ Gubbu | Travel Tips & Destination Guides
 
 Helping travelers explore the world with confidence since 2016.
 
-👉 Visit gubbu.io for more travel inspiration!
+👉 Visit travel.westleylabs.com for more travel inspiration!
 
 #TravelTips #DestinationGuides #BudgetTravel
 ```
@@ -73,7 +73,7 @@ Helping travelers explore the world with confidence since 2016.
 
 1. Go to Settings → Claimed Accounts
 2. Click "Claim" next to Websites
-3. Add: `gubbu.io`
+3. Add: `travel.westleylabs.com`
 4. Choose verification method:
    - **HTML tag** (easiest)
    - **HTML file upload**
@@ -480,4 +480,4 @@ Start today, pin daily, and watch your traffic grow! 🚀
 ---
 
 **Last Updated:** December 24, 2024
-**For:** Gubbu Travel Blog (gubbu.io)
+**For:** Gubbu Travel Blog (travel.westleylabs.com)

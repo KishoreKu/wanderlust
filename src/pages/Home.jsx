@@ -2,8 +2,7 @@ import { useEffect, useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Search, ArrowRight, Compass, Lightbulb, CheckCircle, Heart, Shield, Sparkles, MessageCircle, Mic, X, Sun, Moon } from 'lucide-react';
 import { Button } from '../components/Button';
-import { Snowfall } from '../components/Snowfall';
-import { Assistant } from './Assistant';
+import { tripQuestion } from '../services';
 import { getAllBlogPosts } from '../utils/blogLoader';
 
 export function Home() {
@@ -11,11 +10,6 @@ export function Home() {
   const [searchQuery, setSearchQuery] = useState('');
   const [searchResults, setSearchResults] = useState([]);
   
-  // Chat Modal State
-  const [isChatOpen, setIsChatOpen] = useState(false);
-  const [initialChatQuery, setInitialChatQuery] = useState('');
-
-  const [isListening, setIsListening] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
 
   const [isDark, setIsDark] = useState(() => {
@@ -96,47 +90,11 @@ export function Home() {
     e.preventDefault();
     if (!searchQuery.trim()) return;
 
-    // Open chat modal with the query
-    setInitialChatQuery(searchQuery);
-    setIsChatOpen(true);
-    setSearchQuery(''); // Optional: clear input after submitting
-    setSearchResults([]);
+    window.location.assign(tripQuestion(searchQuery));
   };
 
   const handleVoiceInput = () => {
-    if (!('webkitSpeechRecognition' in window)) {
-      alert('Voice input is not supported in this browser.');
-      return;
-    }
-
-    if (isListening) {
-      setIsListening(false);
-      return;
-    }
-
-    setIsListening(true);
-    const recognition = new window.webkitSpeechRecognition();
-    recognition.continuous = false;
-    recognition.interimResults = false;
-    recognition.lang = 'en-US';
-
-    recognition.onresult = (event) => {
-      const transcript = event.results[0][0].transcript;
-      setSearchQuery(transcript);
-      setIsListening(false);
-      performContentSearch(transcript);
-    };
-
-    recognition.onerror = (event) => {
-      console.error('Speech recognition error', event.error);
-      setIsListening(false);
-    };
-
-    recognition.onend = () => {
-      setIsListening(false);
-    };
-
-    recognition.start();
+    window.location.assign(tripQuestion(''));
   };
 
   return (
@@ -146,7 +104,6 @@ export function Home() {
         : 'bg-gradient-to-br from-primary-600 to-primary-800 text-white'
         }`}
     >
-      <Snowfall density={isDark ? 50 : 30} />
       <div
         className={`absolute inset-0 pointer-events-none transition-opacity duration-500 ${isDark
           ? 'bg-[radial-gradient(circle_at_top,rgba(120,130,180,0.15),transparent_60%)]'
@@ -179,7 +136,7 @@ export function Home() {
               className="text-6xl md:text-7xl tracking-wide text-white"
               style={{ fontFamily: 'Genos, sans-serif', fontWeight: 200 }}
             >
-              GUBBU
+              Westley Labs Travel
             </h1>
           </div>
 
@@ -201,8 +158,8 @@ export function Home() {
                 onFocus={() => setIsFocused(true)}
                 onBlur={() => setTimeout(() => setIsFocused(false), 200)}
                 onChange={(e) => handleSearchInput(e.target.value)}
-                placeholder="Ask me anything..."
-                className={`flex-1 bg-transparent text-lg focus:outline-none ${isDark ? 'text-white placeholder-gray-400' : 'text-gray-900 placeholder-gray-500'
+                placeholder="Where would you like to go?" aria-label="Search travel guides or ask Gubbu"
+                className={`min-w-0 flex-1 bg-transparent text-lg focus:outline-none ${isDark ? 'text-white placeholder-gray-400' : 'text-gray-900 placeholder-gray-500'
                   }`}
                 autoComplete="off"
                 ref={searchInputRef}
@@ -223,16 +180,14 @@ export function Home() {
               <button
                 type="button"
                 onClick={handleVoiceInput}
-                className={`inline-flex items-center justify-center rounded-full border px-4 py-2 text-sm font-semibold transition ${isListening
-                  ? 'bg-red-500 border-red-500 text-white animate-pulse'
-                  : isDark
+                className={`inline-flex items-center justify-center rounded-full border px-4 py-2 text-sm font-semibold transition ${isDark
                     ? 'border-white/15 text-gray-200 hover:border-white/40 hover:text-white'
                     : 'border-slate-300 text-slate-700 hover:border-slate-400 hover:text-slate-900'
                   }`}
-                aria-label="Voice input"
-                title="Voice input"
+                aria-label="Open Gubbu AI for voice input"
+                title="Open Gubbu AI for voice input"
               >
-                <Mic className={`h-4 w-4 ${isListening ? 'animate-bounce' : ''}`} />
+                <Mic className={`h-4 w-4 `} />
               </button>
             </div>
           </form>
@@ -292,7 +247,7 @@ export function Home() {
           {/* Hero Tagline - Preserves layout space */}
           <div className={`mt-8 transition-opacity duration-300 relative z-0 ${!isFocused && searchQuery === '' ? 'opacity-100' : 'opacity-0'}`}>
             <p className="text-sm md:text-base tracking-[0.2em] text-gray-200 uppercase font-light">
-              Don't Just Search. Decide.
+              Explore destinations, flights and stays
             </p>
           </div>
 
@@ -309,9 +264,7 @@ export function Home() {
                       key={suggestion}
                       onMouseDown={(e) => {
                         e.preventDefault(); // Prevent blur
-                        setSearchQuery(suggestion);
-                        setInitialChatQuery(suggestion);
-                        setIsChatOpen(true);
+                        window.location.assign(tripQuestion(suggestion));
                       }}
                       className={`px-4 py-2 rounded-full text-sm backdrop-blur-md transition ${isDark
                         ? 'bg-white/10 text-white hover:bg-white/20 border border-white/10'
@@ -331,14 +284,14 @@ export function Home() {
       <section className="py-20 bg-white text-gray-900 relative z-10">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-4xl font-bold text-gray-900 mb-6">
-            Make Better Decisions — Wherever Life Takes You
+            Plan your next trip
           </h2>
           <div className="prose prose-lg max-w-none text-gray-700">
             <p className="text-xl mb-4">
-              The modern world moves fast. Travel, technology, tools, and lifestyle choices are more connected than ever — and more confusing than they should be.
+              Start with a city, your travel dates or a budget. Browse local guides and compare ways to get there.
             </p>
             <p className="text-xl mb-4">
-              Gubbu helps you cut through the noise by guiding you toward options that fit how you live, move, and decide.
+              Ask Gubbu AI to turn your ideas into a day-by-day itinerary.
             </p>
             <p className="text-xl font-semibold text-gray-900">
               No pressure. No overwhelm. Just clarity.
@@ -846,10 +799,7 @@ export function Home() {
               size="lg"
               variant="outline"
               className="border-2 border-white text-white hover:bg-white/10 w-full sm:w-auto"
-              onClick={() => {
-                setIsChatOpen(true);
-                // Wait for modal transition then focus? ChatInterface handles auto focus usually.
-              }}
+              onClick={() => window.location.assign(tripQuestion(''))}
             >
               <MessageCircle className="mr-2 h-5 w-5" />
               Talk to Gubbu
@@ -858,19 +808,7 @@ export function Home() {
         </div>
       </section>
 
-      {/* Unified Assistant Modal (Travel mode) */}
-      {isChatOpen && (
-        <Assistant
-          modal
-          initialQuery={initialChatQuery}
-          initialMode="Travel"
-          autoListen={false}
-          onClose={() => {
-            setIsChatOpen(false);
-            setInitialChatQuery('');
-          }}
-        />
-      )}
+
     </div >
   );
 }

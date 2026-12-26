@@ -55,7 +55,7 @@
 - **Country:** Your location
 
 #### **Website Information:**
-- **Website URL:** `https://gubbu.io`
+- **Website URL:** `https://travel.westleylabs.com`
 - **Website Name:** Gubbu
 - **Website Category:** Travel Blog / Travel Information
 - **Website Language:** English
@@ -345,7 +345,7 @@ Click to find your perfect hotel! 👉
 ## ✅ Application Checklist
 
 ### **Before Applying:**
-- [ ] Website is live (gubbu.io)
+- [ ] Website is live (travel.westleylabs.com)
 - [ ] Have 5+ blog posts published
 - [ ] Privacy Policy page exists
 - [ ] About page is complete
@@ -353,7 +353,7 @@ Click to find your perfect hotel! 👉
 - [ ] Website looks professional
 
 ### **During Application:**
-- [ ] Use gubbu.io as website URL
+- [ ] Use travel.westleylabs.com as website URL
 - [ ] Describe content accurately
 - [ ] Be honest about traffic
 - [ ] Explain promotion strategy

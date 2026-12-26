@@ -33,7 +33,7 @@ test('each guide discloses and attributes two distinct picks from the packing ch
     expect(links).toHaveLength(2);
     const ids = links.map(link => {
       const url = new URL(link.href);
-      expect(url.origin + url.pathname).toBe('https://api.gubbu.io/go/amazon');
+      expect(url.origin + url.pathname).toBe('https://gubbu-api.westleylabs.com/go/amazon');
       expect(url.searchParams.get('market')).toBe('US');
       expect(url.searchParams.get('source')).toBe(slug);
       expect(link.relList.contains('sponsored')).toBe(true);

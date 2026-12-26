@@ -22,7 +22,7 @@ export default function TravelEssentials() {
   const [saved, setSaved] = useState(true);
   useEffect(() => {
     const previous = document.title;
-    document.title = 'Travel essentials & packing checklist | Gubbu';
+    document.title = 'Travel essentials & packing checklist | Westley Labs Travel';
     return () => { document.title = previous; };
   }, []);
 
@@ -80,7 +80,7 @@ export default function TravelEssentials() {
                   </label>
                   <h3 className="font-semibold text-blue-900">{product}</h3>
                   <p className="text-slate-600 leading-relaxed mt-1 mb-3 flex-1">{tip}</p>
-                  <a href={`https://api.gubbu.io/go/amazon?${new URLSearchParams({ asin, market: 'US', source: 'travel-essentials' })}`}
+                  <a href={`https://gubbu-api.westleylabs.com/go/amazon?${new URLSearchParams({ asin, market: 'US', source: 'travel-essentials' })}`}
                     rel="sponsored nofollow noopener" target="_blank" aria-label={`View on Amazon — ${product} (paid link)`}
                     className="inline-flex gap-2 items-center rounded-lg bg-blue-700 hover:bg-blue-800 px-4 py-3 text-sm font-semibold text-white">
                     View on Amazon <ArrowUpRight size={18} aria-hidden="true" />

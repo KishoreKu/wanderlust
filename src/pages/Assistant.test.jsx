@@ -1,3 +1,4 @@
+import { StrictMode } from 'react';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, afterEach, expect, test, vi } from 'vitest';
@@ -5,6 +6,17 @@ import { Assistant } from './Assistant';
 beforeEach(() => { localStorage.clear(); });
 afterEach(() => { vi.unstubAllGlobals(); });
 function open() { return render(<MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}><Assistant /></MemoryRouter>); }
+test('submits a Travel handoff once after mounting', async () => {
+  const api = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ answer: 'Visit Kyoto in May.' }) });
+  vi.stubGlobal('fetch', api);
+  render(<StrictMode><MemoryRouter initialEntries={['/?mode=Travel']} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+    <Assistant initialQuery="Kyoto in May" />
+  </MemoryRouter></StrictMode>);
+  expect(await screen.findByText('Visit Kyoto in May.')).toBeInTheDocument();
+  expect(api).toHaveBeenCalledTimes(1);
+  expect(api.mock.calls[0][1].signal.aborted).toBe(false);
+  expect(JSON.parse(api.mock.calls[0][1].body).mode).toBe('Travel');
+});
 test('submits to the general assistant and stores the answer', async () => {
   const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ answer: 'Here is your draft.', capabilities: ['creation'] }) });
   vi.stubGlobal('fetch', fetchMock);
@@ -44,7 +56,7 @@ test('renders Travel mode, RAG sources, and confirm-first action cards', async (
         id: 'act-1',
         type: 'open_hotel_search',
         label: 'Tokyo Hotels',
-        url: 'https://gubbu.io/go/hotels?city=Tokyo&country=Japan&adults=2',
+        url: 'https://gubbu-api.westleylabs.com/go/hotels?city=Tokyo&country=Japan&adults=2',
         description: 'Opens Gubbu hotel partner search.',
         requires_confirmation: true,
         external: true,
@@ -60,7 +72,7 @@ test('renders Travel mode, RAG sources, and confirm-first action cards', async (
   expect(openSpy).not.toHaveBeenCalled();
   fireEvent.click(screen.getByRole('button', { name: 'Confirm open' }));
   expect(openSpy).toHaveBeenCalledWith(
-    'https://gubbu.io/go/hotels?city=Tokyo&country=Japan&adults=2',
+    'https://gubbu-api.westleylabs.com/go/hotels?city=Tokyo&country=Japan&adults=2',
     '_blank',
     'noopener,noreferrer'
   );

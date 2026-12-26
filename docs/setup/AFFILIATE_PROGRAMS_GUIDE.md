@@ -54,7 +54,7 @@
 1. **Visit:** https://www.booking.com/affiliate
 2. **Click:** "Join Now" or "Become a Partner"
 3. **Fill Out Application:**
-   - **Website URL:** gubbu.io
+   - **Website URL:** travel.westleylabs.com
    - **Website Name:** Gubbu
    - **Website Description:** "Travel blog providing destination guides, budget tips, and hotel/flight deals to help travelers explore the world with confidence."
    - **Monthly Visitors:** 100-500 (be honest, you're just starting)
@@ -108,7 +108,7 @@
 1. **Visit:** https://www.agoda.com/partners
 2. **Select:** "Affiliate Program"
 3. **Application Details:**
-   - **Website:** gubbu.io
+   - **Website:** travel.westleylabs.com
    - **Content Focus:** Travel guides, hotel reviews, budget travel
    - **Traffic:** 100-500 monthly visitors
    - **Audience:** Budget travelers, backpackers, Asia travelers
@@ -143,7 +143,7 @@
 1. **Visit:** https://partner.getyourguide.com
 2. **Sign Up as Affiliate**
 3. **Application Info:**
-   - **Website:** gubbu.io
+   - **Website:** travel.westleylabs.com
    - **Content:** Destination guides, travel tips, activity recommendations
    - **Niche:** Travel, tourism, adventure
    - **Traffic:** Growing travel blog
@@ -178,7 +178,7 @@
 1. **Visit:** https://www.viator.com/affiliate
 2. **Join Through:** CJ Affiliate or Impact
 3. **Application:**
-   - **Website:** gubbu.io
+   - **Website:** travel.westleylabs.com
    - **Content Type:** Travel guides, destination content
    - **Promotion Methods:** Blog, social media, email
 
@@ -207,7 +207,7 @@
 1. **Visit:** https://www.airbnb.com/associates
 2. **Sign Up**
 3. **Application:**
-   - **Website:** gubbu.io
+   - **Website:** travel.westleylabs.com
    - **Audience:** Travelers seeking unique accommodations
    - **Content:** Destination guides, accommodation reviews
 
@@ -247,7 +247,7 @@
 
 1. **Visit:** https://affiliate-program.amazon.com
 2. **Sign Up**
-3. **Add gubbu.io**
+3. **Add travel.westleylabs.com**
 4. **Start linking to products**
 
 **Expected Earnings:**

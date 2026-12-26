@@ -7,7 +7,7 @@ export function Contact() {
             <section className="bg-gradient-to-r from-primary-600 to-primary-800 text-white py-20">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
                     <Mail className="h-16 w-16 mx-auto mb-4" />
-                    <h1 className="text-5xl font-bold mb-4">Contact Gubbu</h1>
+                    <h1 className="text-5xl font-bold mb-4">Contact Westley Labs</h1>
                     <p className="text-xl text-primary-100">
                         We'd love to hear from you
                     </p>
@@ -32,10 +32,10 @@ export function Contact() {
                                         Send us an email and we'll get back to you soon.
                                     </p>
                                     <a
-                                        href="mailto:hello@gubbu.io"
+                                        href="mailto:hello@westleylabs.com"
                                         className="text-primary-600 hover:text-primary-700 font-semibold text-lg"
                                     >
-                                        hello@gubbu.io
+                                        hello@westleylabs.com
                                     </a>
                                 </div>
 
@@ -48,7 +48,7 @@ export function Contact() {
                                         Get instant help from our AI assistant.
                                     </p>
                                     <Link
-                                        to="/"
+                                        to="/travel"
                                         className="text-primary-600 hover:text-primary-700 font-semibold text-lg inline-block"
                                     >
                                         Talk to Gubbu →
