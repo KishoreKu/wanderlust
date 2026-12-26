@@ -41,33 +41,38 @@ export default function Account({ initialQuery }) {
     }).catch(() => setNotice('Sign-in could not start. Check the Microsoft account configuration.'));
   }, [enabled]);
   if (!enabled) return <Workspace initialQuery={initialQuery} />;
+  async function startLogin(prompt) {
+    if (loginInProgress.current) return;
+    loginInProgress.current = true;
+    setSigningIn(true);
+    try {
+      await app.loginRedirect({
+        scopes: [scope],
+        prompt,
+        redirectUri: window.location.origin,
+      });
+    } catch (error) {
+      console.error('Gubbu sign-in failed', error?.errorCode);
+      if (error?.errorCode === 'interaction_in_progress') {
+        setNotice('Sign-in is already in progress. Reload this page to try again.');
+      } else {
+        setNotice(error?.errorCode === 'user_cancelled'
+          ? 'Sign-in was closed before it finished.'
+          : 'Sign-in could not finish. Please try again.');
+      }
+    } finally {
+      loginInProgress.current = false;
+      setSigningIn(false);
+    }
+  }
   if (!account) return <main className="min-h-screen grid place-items-center bg-slate-50 text-slate-800">
     <section className="max-w-sm p-6 text-center">
       <h1 className="text-3xl font-semibold">Gubbu</h1>
       <p className="my-4">Sign in or create a Westley Labs account to open your assistant.</p>
-      <button disabled={!app || signingIn} className="bg-blue-700 rounded-lg px-5 py-3 text-white" onClick={async () => {
-        if (loginInProgress.current) return;
-        loginInProgress.current = true;
-        setSigningIn(true);
-        try {
-          await app.loginRedirect({
-            scopes: [scope],
-            redirectUri: window.location.origin,
-          });
-        } catch (error) {
-          console.error('Gubbu sign-in failed', error?.errorCode);
-          if (error?.errorCode === 'interaction_in_progress') {
-            setNotice('Sign-in is already in progress. Reload this page to try again.');
-          } else {
-            setNotice(error?.errorCode === 'user_cancelled'
-              ? 'Sign-in was closed before it finished.'
-              : 'Sign-in could not finish. Please try again.');
-          }
-        } finally {
-          loginInProgress.current = false;
-          setSigningIn(false);
-        }
-      }}>{signingIn ? 'Signing in...' : 'Sign in or sign up'}</button>
+      <button disabled={!app || signingIn} className="bg-blue-700 rounded-lg px-5 py-3 text-white"
+        onClick={() => startLogin('login')}>{signingIn ? 'Opening Microsoft…' : 'Sign in'}</button>
+      <button disabled={!app || signingIn} className="block mx-auto my-4 underline"
+        onClick={() => startLogin('create')}>Create a customer account</button>
       {notice && <p role="alert">{notice}</p>}
     </section>
   </main>;

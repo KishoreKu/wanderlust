@@ -22,7 +22,10 @@ afterEach(() => {
   vi.clearAllMocks();
 });
 
-test('uses top-level redirect sign-in to avoid popup bridge timeouts', async () => {
+test.each([
+  ['Sign in', 'login'],
+  ['Create a customer account', 'create'],
+])('%s starts the matching Entra redirect', async (name, prompt) => {
   vi.stubEnv('VITE_ENTRA_CLIENT_ID', 'client-id');
   vi.stubEnv('VITE_ENTRA_AUTHORITY', 'https://tenant.ciamlogin.com/tenant/');
   vi.stubEnv('VITE_ENTRA_API_SCOPE', 'api://api-id/access_as_user');
@@ -30,12 +33,13 @@ test('uses top-level redirect sign-in to avoid popup bridge timeouts', async () 
   const { default: Account } = await import('./Account');
   render(<Account initialQuery="" />);
 
-  const button = await screen.findByRole('button', { name: 'Sign in or sign up' });
+  const button = await screen.findByRole('button', { name });
   await waitFor(() => expect(button).toBeEnabled());
   fireEvent.click(button);
 
   await waitFor(() => expect(msal.app.loginRedirect).toHaveBeenCalledOnce());
   expect(msal.app.loginRedirect).toHaveBeenCalledWith({
+    prompt,
     scopes: ['api://api-id/access_as_user'],
     redirectUri: window.location.origin,
   });
